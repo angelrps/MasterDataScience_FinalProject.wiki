@@ -1,4 +1,3 @@
-# 2_What Data have I used?
 Yellow taxis are the only vehicles permitted to respond to a street hail from a passenger in all five NY boroughs. Thus, they are the target users of my app.<br>
 
 I have downloaded the data from [NYC Open Data](https://opendata.cityofnewyork.us/), a free public data source of New York City.

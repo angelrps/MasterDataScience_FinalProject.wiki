@@ -1,5 +1,5 @@
 ## 1_1_What is this?
-It is a machine learning app that predicts for the next three days how many passengers will request a taxi in Manhattan (New York). Predictions are made by city zone and in hourly periods.
+It is a machine learning app that **predicts** for the next three days how many passengers **will request a taxi** in Manhattan (New York). Predictions are made by city zone and in hourly periods.
 
 ## 1_2_Why?
 If a taxi driver could know in advance (and with precission) which boroughs or areas are going to have the biggest demand, he could optimize his workday by driving only around those areas. He could choose whether to earn more money in the same time or save that time for his family/personal life. Either way, it will improve his life.

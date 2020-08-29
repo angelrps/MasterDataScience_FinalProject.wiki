@@ -1,5 +1,3 @@
-Welcome to my Wiki! Here you will find an in-depth documentation of how this project was done, what difficulties I found in my way and what decissions I took in the process.
-
 ## 1_1_What is this?
 It is a machine learning app that predicts for the next three days how many passengers will request a taxi in Manhattan (New York). Predictions are made by city zone and in hourly periods.
 

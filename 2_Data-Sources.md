@@ -1,6 +1,12 @@
-Yellow taxis are the only vehicles permitted to respond to a street hail from a passenger in all five NY boroughs. Thus, they are the target users of my app.<br>
+My initial intention was to use data from Madrid taxis. I contacted Uber and Cabify asking for any data they could provide. Unfortunately, after several weeks and exchange of emails they rejected my requests.
 
-I have downloaded the data from [NYC Open Data](https://opendata.cityofnewyork.us/), a free public data source of New York City.
+Then I discover this amazing free public data source of New York City: [NYC Open Data](https://opendata.cityofnewyork.us/), and decided to go ahead with it.
+
+There are several vehicles regulated by the New York City Taxi and Limousine Commission (TLC): yellow taxis, green taxis, commuter vans and paratransit vehicles. The TLC collects trip record information for each trip of those taxi and for-hire vehicles. Each of the four vehicle types has different client profiles and objectives.
+
+Yellow taxis are traditionally hailed by signaling to a driver who is on duty and seeking a passenger (street hail). Also, yellow taxis are the only vehicles permitted to respond to a street hail from a passenger in all five NY boroughs. **For this reason I decided to focus on yellow taxis. They will be the users of my app.**<br>
+
+
 Specifically **2019 data of Yellow Taxis**. You can download it from [here](https://data.cityofnewyork.us/Transportation/2019-Yellow-Taxi-Trip-Data/2upf-qytp), although you don´t need it to run this app.<br>
 
 The dataset includes 17 fields (you can have a look at the [data dictionary here](https://data.cityofnewyork.us/api/views/2upf-qytp/files/4a7a18af-bfc8-43d1-8a2e-faa503f75eb5?download=true&filename=data_dictionary_trip_records_yellow.pdf)). I was only interested in:

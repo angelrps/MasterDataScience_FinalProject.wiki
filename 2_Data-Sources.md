@@ -1,3 +1,11 @@
+This is the data that I wanted to collect to help my predictions:
+* [Taxi pickups](#Taxi-pickups)
+* [Weather](#Weather)
+* [City zones classification](#City-zones-classification)
+* [Massive events: date and location](#Massive-events-dates)
+* [Other data sources](#Other-data-sources)
+
+# Taxi pickups
 My initial intention was to use data from Madrid taxis. I contacted Uber and Cabify asking for any data they could provide. Unfortunately, after several weeks and exchange of emails they rejected my request.
 
 Then I discover this amazing free public data source of New York City: [NYC Open Data](https://opendata.cityofnewyork.us/), and decided to go ahead with it.
@@ -19,3 +27,8 @@ The dataset includes 17 fields (you can have a look at the [data dictionary here
 Other data sources:
 - [Polygon shapefile](https://archive.nyu.edu/handle/2451/36743): Represents the boundaries zones for taxi pickups as delimited by the New York City Taxi and Limousine Commission (TLC).
 - Weather (precipitation forecast): scraped from [www.wunderground.com](https://www.wunderground.com/hourly/us/ny/new-york-city)
+
+# Weather
+# City zones classification
+# Massive events: date and location
+# Other data sources

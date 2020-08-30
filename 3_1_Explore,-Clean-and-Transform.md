@@ -1,4 +1,10 @@
-3_2_Data Cleaning
+[Data_Weather_Clean_Transform.ipynb](Data_Weather_Clean_Transform.ipynb)
+
+# ``Data_Weather_Clean_Transform.ipynb``
+In this notebook I study, clean and transform the weather dataset ``NOAA_CentralPark_Weather.csv`` downloaded after requesting to the NOAA (National Centers for Environmental Information).
+
+It containts weather information (including hourly precipitation values) from 2017, 2018 and 2019.
+
 
 
 * Jupyter Notebook as a workframe.

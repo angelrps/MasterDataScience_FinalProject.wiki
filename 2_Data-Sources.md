@@ -5,7 +5,7 @@ All files are stored in this repo under the ``./data`` folder, although I will p
 * [Polygon Shapefile](#Polygon-Shapefile)
 * [Weather](#Weather)
 * [Massive events](#Massive-events)
-* [Other data sources](#Other-data-sources)
+* [Classification of city areas](#Classification-of-city-areas)
 
 # Taxi pickups
 ### File
@@ -94,5 +94,4 @@ Isolated massive events such as concerts or hockey games may centainly influence
 - **Assuming the point above is truth, and given the difficulty of finding a reliable "Manhattan Massive Events" dataset I decided to not include this data in my predictive models.**
 
 
-
-# Other data sources
+# Classification of city areas

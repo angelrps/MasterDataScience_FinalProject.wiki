@@ -1,1 +1,1 @@
-3_3_Web scraping
+- Weather (precipitation forecast): scraped from [www.wunderground.com](https://www.wunderground.com/hourly/us/ny/new-york-city)

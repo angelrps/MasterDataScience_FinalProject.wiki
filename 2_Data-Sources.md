@@ -54,16 +54,15 @@ For the purpose of my project I was only interested in:
 * ``PULocationID``: TLC Taxi Zone in which the taximeter was engaged.
 In  regards to the number of pickups, each row of the dataset is a trip, so I just had to count the rows (per zone, per hour).
 
-These id's correspond with one of these city zones:
+These are Manhattan taxi zones and LocationID's:
 
 <img src="https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/taxi_zone_map_manhattan.jpg" width="400">
 
 
 # City zones classification
 ### File
-``NY_taxi_zones.csv``
+``NY_taxi_zones.csv``. Downloaded from [here](https://data.cityofnewyork.us/api/views/755u8jsi/rows.csv?accessType=DOWNLOAD)
 
-I downloaded this dataset from [here](https://data.cityofnewyork.us/Transportation/NYC-Taxi-Zones/d3c5-ddgc)
 ### Description
 There were relatively isolated small areas (a couple of islands) with zero pickups most of the time, and therefore absent from my taxis dataset. I needed a separate dataset with the city zones in order to fill those absent timeframes and zones with zeros, so the model could learn.
 The dataset includes a couple of fields but for the purpose of my project I was only interested in:

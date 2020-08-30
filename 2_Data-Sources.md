@@ -14,7 +14,7 @@ File |name|size
 Original | ``2019_Yellow_Taxi_Trip_Data.csv`` | 7,63 GB
 Compressed | ``2019_Yellow_Taxi_Trip_Data.csv.bz2`` | 797 MB
 
-Even compressed the dataset was too heavy to be hosted in GitHub but you can download it from my Google Drive [here](https://drive.google.com/file/d/16g4C3YeAhTEr5Y-sJipCow0gYIrG3Erx/view?usp=sharing).
+Even compressed the dataset was too heavy to be hosted in GitHub but you can download it from my Google Drive here: [``2019_Yellow_Taxi_Trip_Data.csv.bz2``](https://drive.google.com/file/d/16g4C3YeAhTEr5Y-sJipCow0gYIrG3Erx/view?usp=sharing).
 
 ### Description
 My initial intention was to use data from Madrid taxis. I contacted Uber and Cabify asking for any data they could provide. Unfortunately, after several weeks and exchange of emails they rejected my request.
@@ -61,7 +61,7 @@ These are Manhattan taxi zones and LocationID's:
 
 # City zones classification
 ### File
-``NY_taxi_zones.csv``: downloaded from [here](https://data.cityofnewyork.us/api/views/755u-8jsi/rows.csv?accessType=DOWNLOAD)
+[``./data/NY_taxi_zones.csv``](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/data/NY_taxi_zones.csv): downloaded from [here](https://data.cityofnewyork.us/api/views/755u-8jsi/rows.csv?accessType=DOWNLOAD).
 
 ### Description
 There were relatively isolated small areas (a couple of islands) with zero pickups most of the time, and therefore absent from my taxis dataset. I needed a separate dataset with the city zones in order to fill those absent timeframes and zones with zeros, so the model could learn.
@@ -72,7 +72,7 @@ The dataset includes a couple of fields but for the purpose of my project I was 
 
 
 # Polygon Shapefile
-``taxi_zones.shp``: downloaded from [here](https://archive.nyu.edu/bitstream/2451/36743/2/nyu_2451_36743.zip)
+[``./data/taxi_zones/taxi_zones.shp``](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/data/taxi_zones/taxi_zones.shp): downloaded from [here](https://archive.nyu.edu/bitstream/2451/36743/2/nyu_2451_36743.zip).
 
 It represents the geometric boundary zones for taxi pickups as delimited by the New York City Taxi and Limousine Commission (TLC). It is necessary to plot the Manhattan maps.
 
@@ -81,8 +81,9 @@ It represents the geometric boundary zones for taxi pickups as delimited by the 
 I wanted to use precipitation history to help predictions. I believed that rain could influence the number of taxi pickups (the analysis showed me afterwards that this wasn´t true).
 I requested this data (2017-2019) for free to the [NOAA](https://www.ncdc.noaa.gov/cdo-web/datasets#LCD) (National Centers for Environmental Information). After a couple of days they sent me this file:
 
-``./data/NOAA_CentralPark_Weather.csv``
-- Weather (precipitation forecast): scraped from [www.wunderground.com](https://www.wunderground.com/hourly/us/ny/new-york-city)
+[``./data/NOAA_CentralPark_Weather.csv``](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/data/NOAA_CentralPark_Weather.csv)
+
+It contains 124 fields (you can check the data dictionary here: [``./data/LCD_documentation.pdf``](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/data/LCD_documentation.pdf)
 
 # Massive events: date and location
 # Other data sources

@@ -95,3 +95,4 @@ Isolated massive events such as concerts or hockey games may centainly influence
 
 
 # Classification of city areas
+It seems reasonable to think that having city areas classified by 'comercial', 'turism', 'businesses', 'nightlife', etc., would help algorithms to predict taxi demand. However, I haven´t found such dataset and it is also reasonable to think that this information is already indirectly contained within the ``2019_Yellow_Taxi_Trip_Data.csv`` dataset. Thus, **this data would be redundant, and will not use it in the project.**

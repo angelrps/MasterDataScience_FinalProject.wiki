@@ -52,9 +52,10 @@ For the purpose of my project I was only interested in:
 
 * ``tpep_pickup_datetime``: The date and time when the meter was engaged.
 * ``PULocationID`` (pickup LocationID): TLC Taxi Zone in which the taximeter was engaged.
+
 In  regards to the number of pickups, each row of the dataset is a trip, so I just had to count the rows (per zone, per hour).
 
-These are Manhattan taxi zones and LocationID's:
+These are the Manhattan taxi zones and LocationID's:
 
 <img src="https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/taxi_zone_map_manhattan.jpg" width="400">
 

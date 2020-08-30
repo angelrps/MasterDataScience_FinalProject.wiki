@@ -13,8 +13,10 @@ It contains 124 fields, including hourly precipitation values from 2017, 2018 an
 - I only explored these two columns: ``DATE`` and ``HourlyPrecipitation``.
 - The field of interest (``HourlyPrecipiation``) had **5936 NaNs** (16% of total rows). I **replaced this NaNs with ``0``**.
 - 2103 rows (6%) of ``HourlyPrecipiation`` were marked as ``T``, which stands for "*trace* amounts of precipitation". A *trace* is such a tiny precipitation that I also **replaced this values with ``0``**.
--  I also found some trailing ``'s`` in a few ``HourlyPrecipiation`` records. This was throwing an error when trying to convert the data type to numeric, so I stripped these trailing ``'s`` out before casting to numeric.
-
+-  I also found some trailing ``'s`` in a few ``HourlyPrecipiation`` records. This was throwing an error when trying to convert the data type to numeric, so I **stripped these trailing ``'s`` out** before casting to numeric.
+- I **converted ``DATE`` into periods of one hour** so they match how the taxis data would be structured.
+- I **renamed the columns to ``date`` and ``precipitation``**.
+- Finally I **exported the table to ``../data/Data_Weather_Cleaned.csv``**.
 
 # 2_Taxis Data
 This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Taxis_Clean_Transform.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Taxis_Clean_Transform.ipynb).

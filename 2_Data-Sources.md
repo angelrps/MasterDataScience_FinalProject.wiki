@@ -4,7 +4,7 @@ All files are stored in this repo under the ``./data`` folder, although I will p
 * [City zones classification](#City-zones-classification)
 * [Polygon Shapefile](#Polygon-Shapefile)
 * [Weather](#Weather)
-* [Massive events: date and location](#Massive-events-dates)
+* [Massive events: dates and location](#Massive events-dates-and-location)
 * [Other data sources](#Other-data-sources)
 
 # Taxi pickups
@@ -85,5 +85,5 @@ I requested this data (2017-2019) for free to the [NOAA](https://www.ncdc.noaa.g
 
 It contains 124 fields (you can check the data dictionary here: [``./data/LCD_documentation.pdf``](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/data/LCD_documentation.pdf)
 
-# Massive events: date and location
+# Massive events: dates and location
 # Other data sources

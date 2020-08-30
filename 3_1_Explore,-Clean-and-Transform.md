@@ -3,7 +3,7 @@
 # ``Data_Weather_Clean_Transform.ipynb``
 In this notebook I study, clean and transform the weather dataset ``./data/NOAA_CentralPark_Weather.csv`` downloaded from [NOAA](https://www.ncdc.noaa.gov/cdo-web/datasets#LCD) (National Centers for Environmental Information).
 
-It containts weather information (including hourly precipitation values) from 2017, 2018 and 2019.
+It contains 124 fields, including hourly precipitation values from 2017, 2018 and 2019, which is what I am interested in.
 
 
 

@@ -1,11 +1,11 @@
 All files are stored in this repo under the ``./data`` folder, although I will provide links of the original sources.
 
 * [Taxi pickups](#Taxi-pickups)
-* [City zones classification](#City-zones-classification)
+* [Taxi zones](#Taxi-zones)
 * [Polygon Shapefile](#Polygon-Shapefile)
 * [Weather](#Weather)
 * [Massive events](#Massive-events)
-* [Classification of city areas](#Classification-of-city-areas)
+* [City zones classification](#City-zones-classification)
 
 # Taxi pickups
 ### File
@@ -60,7 +60,7 @@ These are the Manhattan taxi zones and LocationID's:
 <img src="https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/taxi_zone_map_manhattan.jpg" width="400">
 
 
-# City zones classification
+# Taxi zones
 ### File
 [``./data/NY_taxi_zones.csv``](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/data/NY_taxi_zones.csv): downloaded from [here](https://data.cityofnewyork.us/api/views/755u-8jsi/rows.csv?accessType=DOWNLOAD).
 
@@ -95,5 +95,5 @@ Isolated massive events such as concerts or hockey games may centainly influence
 - **Assuming the point above is truth, and given the difficulty of finding a reliable "Manhattan Massive Events" dataset I decided to not include this data in my predictive models.**
 
 
-# Classification of city areas
+# City zones classification
 It seems reasonable to think that having city areas classified by 'comercial', 'turism', 'businesses', 'nightlife', etc., would help algorithms to predict taxi demand. However, it is also reasonable to think that this information is already indirectly contained within the ``2019_Yellow_Taxi_Trip_Data.csv`` dataset. Thus, **this data would be redundant, and I will not use it in the project.**

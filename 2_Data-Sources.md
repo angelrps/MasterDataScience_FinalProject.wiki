@@ -96,4 +96,5 @@ Isolated massive events such as concerts or hockey games may centainly influence
 
 
 # City zones classification
-It seems reasonable to think that having city areas classified by 'comercial', 'turism', 'businesses', 'nightlife', etc., would help algorithms to predict taxi demand. However, it is also reasonable to think that this information is already indirectly contained within the ``2019_Yellow_Taxi_Trip_Data.csv`` dataset. Thus, **this data would be redundant, and I will not use it in the project.**
+At the beginning I also wanted to classify city areas by 'comercial', 'turism', 'businesses', 'nightlife', etc.
+It seemed reasonable to think that having that classification would help algorithms to predict taxi demand. However, it is also reasonable to think that this information is already indirectly contained within the ``2019_Yellow_Taxi_Trip_Data.csv`` dataset. Thus, **this data would be redundant, and I finally decided not to use it in the project.**

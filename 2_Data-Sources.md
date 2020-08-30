@@ -1,14 +1,22 @@
-This is the data that I wanted to collect to help my predictions:
+All files are stored in this repo under the ``./data`` folder, although I will provide links of the original sources.
+
 * [Taxi pickups](#Taxi-pickups)
 * [City zones classification](#City-zones-classification)
+* [Polygon Shapefile](#Polygon-Shapefile)
 * [Weather](#Weather)
 * [Massive events: date and location](#Massive-events-dates)
 * [Other data sources](#Other-data-sources)
 
 # Taxi pickups
-**File**: ``2019_Yellow_Taxi_Trip_Data.csv`` [8197837930 bytes (7,63 GB)].  
+### File
+File |name|size
+-|-|-
+Original | ``2019_Yellow_Taxi_Trip_Data.csv`` | 7,63 GB
+Compressed | ``2019_Yellow_Taxi_Trip_Data.csv.bz2`` | 797 MB
 
+Even compressed the dataset was too heavy to be hosted in GitHub but you can download it from my Google Drive [here](https://drive.google.com/file/d/16g4C3YeAhTEr5Y-sJipCow0gYIrG3Erx/view?usp=sharing).
 
+### Description
 My initial intention was to use data from Madrid taxis. I contacted Uber and Cabify asking for any data they could provide. Unfortunately, after several weeks and exchange of emails they rejected my request.
 
 Then, I discover this amazing free public data source of New York City: [NYC Open Data](https://opendata.cityofnewyork.us/), and decided to go ahead with it.
@@ -46,17 +54,26 @@ For the purpose of my project I was only interested in:
 * ``PULocationID``: TLC Taxi Zone in which the taximeter was engaged.
 In  regards to the number of pickups, each row of the dataset is a trip, so I just had to count the rows (per zone, per hour).
 
-
- These id's correspond with one of these city zones:
+These id's correspond with one of these city zones:
 
 <img src="https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/taxi_zone_map_manhattan.jpg" width="400">
 
 
 # City zones classification
-There were relatively isolated small areas (a couple of islands) with zero pickups most of the time, and therefore absent from my taxis dataset. I needed a separate dataset with the city zones, and fill those absent timeframes and zones with zeros, so the model could learn.
-I downloaded this dataset from [here](https://data.cityofnewyork.us/Transportation/NYC-Taxi-Zones/d3c5-ddgc)
+### File
+``NY_taxi_zones.csv``
 
-- [Polygon shapefile](https://archive.nyu.edu/handle/2451/36743): Represents the boundaries zones for taxi pickups as delimited by the New York City Taxi and Limousine Commission (TLC).
+I downloaded this dataset from [here](https://data.cityofnewyork.us/Transportation/NYC-Taxi-Zones/d3c5-ddgc)
+### Description
+There were relatively isolated small areas (a couple of islands) with zero pickups most of the time, and therefore absent from my taxis dataset. I needed a separate dataset with the city zones in order to fill those absent timeframes and zones with zeros, so the model could learn.
+The dataset includes a couple of fields but for the purpose of my project I was only interested in:
+
+* ``LocationID``: equivalent to the ``PULocationID`` from ``2019_Yellow_Taxi_Trip_Data.csv.bz2``.
+* ``borough``: New York City boroughs (EWR, Queens, Bronx, Manhattan, Staten Island).
+
+# Polygon Shapefile
+``taxi_zones.shp``: can be downloaded from [here]
+- [Polygon shapefile](https://archive.nyu.edu/bitstream/2451/36743/2/nyu_2451_36743.zip): Represents the boundaries zones for taxi pickups as delimited by the New York City Taxi and Limousine Commission (TLC).
 
 
 # Weather

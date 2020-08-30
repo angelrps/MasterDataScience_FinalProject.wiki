@@ -61,7 +61,7 @@ These are Manhattan taxi zones and LocationID's:
 
 # City zones classification
 ### File
-``NY_taxi_zones.csv``. Downloaded from [here](https://data.cityofnewyork.us/api/views/755u8jsi/rows.csv?accessType=DOWNLOAD)
+``NY_taxi_zones.csv``: downloaded from [here](https://data.cityofnewyork.us/api/views/755u-8jsi/rows.csv?accessType=DOWNLOAD)
 
 ### Description
 There were relatively isolated small areas (a couple of islands) with zero pickups most of the time, and therefore absent from my taxis dataset. I needed a separate dataset with the city zones in order to fill those absent timeframes and zones with zeros, so the model could learn.
@@ -71,8 +71,9 @@ The dataset includes a couple of fields but for the purpose of my project I was 
 * ``borough``: New York City boroughs (EWR, Queens, Bronx, Manhattan, Staten Island).
 
 # Polygon Shapefile
-``taxi_zones.shp``: can be downloaded from [here]
-- [Polygon shapefile](https://archive.nyu.edu/bitstream/2451/36743/2/nyu_2451_36743.zip): Represents the boundaries zones for taxi pickups as delimited by the New York City Taxi and Limousine Commission (TLC).
+``taxi_zones.shp``: downloaded from [here](https://archive.nyu.edu/bitstream/2451/36743/2/nyu_2451_36743.zip)
+
+It represents the geometric boundary zones for taxi pickups as delimited by the New York City Taxi and Limousine Commission (TLC). It is necessary to plot the Manhattan maps.
 
 
 # Weather

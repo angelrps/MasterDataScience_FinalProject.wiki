@@ -2,7 +2,7 @@
 * [2_Data Sources](2_Data-Sources)
 * [3_Methodology and Tools](3_Methodology-and-Tools)
     * [3_1_Data Analysis](3_1_Data-Analysis)
-    * [3_2_Data Cleaning](3_2_Data-Cleaning)
+    * [3_2_Raw Data: Explore, Clean and Transform](3_2_Raw-Data_-Explore,-Clean-and-Transform)
     * [3_3_Web scraping](3_3_Web-scraping)
     * [3_4_Data Visualization](3_4_Data-Visualization)
     * [3_5_Front End](3_5_Front-End)

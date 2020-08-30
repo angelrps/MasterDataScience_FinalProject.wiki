@@ -6,6 +6,9 @@ This is the data that I wanted to collect to help my predictions:
 * [Other data sources](#Other-data-sources)
 
 # Taxi pickups
+**File**: ``2019_Yellow_Taxi_Trip_Data.csv`` [8197837930 bytes (7,63 GB)].  
+
+
 My initial intention was to use data from Madrid taxis. I contacted Uber and Cabify asking for any data they could provide. Unfortunately, after several weeks and exchange of emails they rejected my request.
 
 Then, I discover this amazing free public data source of New York City: [NYC Open Data](https://opendata.cityofnewyork.us/), and decided to go ahead with it.

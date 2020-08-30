@@ -87,12 +87,12 @@ I requested this data (2017-2019) for free to the [NOAA](https://www.ncdc.noaa.g
 It contains 124 fields (you can check the data dictionary here: [``./data/LCD_documentation.pdf``](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/data/LCD_documentation.pdf)
 
 # Massive events
-Isolated massive events such as concerts or hockey games may centainly influence taxi demand in specific times and areas. I searched a lot on the internet and thought about how to include this information in my prediction models. The conclusions were the following:
+Isolated massive events such as concerts or hockey games may centainly influence taxi demand in specific times and areas. I searched a lot on the internet and thought about how to include this information in my predictive models. The conclusions were the following:
 - It does not exist (or is extremly difficult to find) a centralized dataset with "Massive Event Venues", which includes capacity, events calendar, etc.
-- I could manually create a list of main Manahttan venues and their capacity but it would take me a lot of time.
-- Even if I had this list, the events calendar would be scattered throughout multiple websites.
-- On the other hand, such venues tend to host events regularly (daily, weekly, etc.). Therefore, the influx of people due to these events demanding taxis, is indirectly catched in the ``2019_Yellow_Taxi_Trip_Data.csv`` dataset.
-- **Assuming the point above is truth, and given the difficulty of finding a reliable "Manhattan Massive Events" dataset I decided to not include this data in my predictive models.**
+- I could manually create a list of main Manhattan venues and their capacity but it would take me a lot of time.
+- Even if I had this list, the events calendar would be scattered throughout multiple venue websites.
+- On the other hand, such venues tend to host events regularly (daily, weekly, etc.). Therefore, the influx of people demanding taxis due to these events is indirectly catched in the ``2019_Yellow_Taxi_Trip_Data.csv`` dataset.
+- **Assuming the point above is truth, and given the difficulty of finding a reliable "Manhattan Massive Events" dataset I decided not to include this data in my predictive models.**
 
 
 # City zones classification

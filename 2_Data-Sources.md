@@ -70,6 +70,7 @@ The dataset includes a couple of fields but for the purpose of my project I was 
 * ``LocationID``: equivalent to the ``PULocationID`` from ``2019_Yellow_Taxi_Trip_Data.csv.bz2``.
 * ``borough``: New York City boroughs (EWR, Queens, Bronx, Manhattan, Staten Island).
 
+
 # Polygon Shapefile
 ``taxi_zones.shp``: downloaded from [here](https://archive.nyu.edu/bitstream/2451/36743/2/nyu_2451_36743.zip)
 
@@ -77,6 +78,10 @@ It represents the geometric boundary zones for taxi pickups as delimited by the 
 
 
 # Weather
+I wanted to use precipitation history to help predictions. I believed that rain could influence the number of taxi pickups (the analysis showed me afterwards that this wasn´t true).
+I requested this data (2017-2019) for free to the [NOAA](https://www.ncdc.noaa.gov/cdo-web/datasets#LCD) (National Centers for Environmental Information). After a couple of days they sent me this file:
+
+``./data/NOAA_CentralPark_Weather.csv``
 - Weather (precipitation forecast): scraped from [www.wunderground.com](https://www.wunderground.com/hourly/us/ny/new-york-city)
 
 # Massive events: date and location

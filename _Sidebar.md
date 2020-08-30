@@ -1,7 +1,7 @@
 * [1_Introduction](1_Introduction)
 * [2_Data Sources](2_Data-Sources)
 * [3_Methodology and Tools](3_Methodology-and-Tools)
-    * [3_1_Raw Data: Explore, Clean and Transform](3_1_Raw-Data_-Explore,-Clean-and-Transform)
+    * [3_1_Explore, Clean and Transform](3_1_Explore,-Clean-and-Transform)
     * [3_2_Data Analysis](3_2_Data-Analysis)
     * [3_3_Modelling](3_3_Modelling)
     * [3_4_Front End](3_4_Front-End)

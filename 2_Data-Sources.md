@@ -65,11 +65,11 @@ These are the Manhattan taxi zones and LocationID's:
 [``./data/NY_taxi_zones.csv``](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/data/NY_taxi_zones.csv): downloaded from [here](https://data.cityofnewyork.us/api/views/755u-8jsi/rows.csv?accessType=DOWNLOAD).
 
 ### Description
-There were relatively isolated small areas (a couple of islands) with zero pickups most of the time, and therefore absent from my taxis dataset. I needed a separate dataset with the city zones in order to fill those absent timeframes and zones with zeros, so the model could learn.
+There were relatively isolated small areas (a couple of islands) with zero pickups most of the time, and therefore absent from my taxis dataset. I needed a separate dataset with the city zones in order to fill those absent time frames and zones with zeros, so the model could learn.
 The dataset includes a couple of fields but for the purpose of my project I was only interested in:
 
 * ``LocationID``: equivalent to the ``PULocationID`` from ``2019_Yellow_Taxi_Trip_Data.csv.bz2``.
-* ``borough``: New York City boroughs (EWR, Queens, Bronx, Manhattan, Staten Island).
+* ``borough``: New York City boroughs (EWR, Queens, Bronx, Manhattan, Staten Island). So I can filter just Manahttan data.
 
 
 # Polygon Shapefile

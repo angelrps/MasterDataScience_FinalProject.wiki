@@ -350,3 +350,43 @@ taxis_join.head()
 
 
 ## 3_2_Join Taxis and Weather datasets
+**Import cleaned Weather dataset**
+```python
+# Filter one year data
+year = 2017
+
+# Import WEATHER DATASET to dataframe.
+dfwea = pd.read_csv('../data/Data_Weather_Cleaned.csv', sep=',',
+                        parse_dates=['datetime'])
+
+# Filter one year data
+dfwea.drop(dfwea[dfwea['datetime'] < pd.Timestamp(date(year,1,1))].index, inplace=True)
+dfwea.drop(dfwea[dfwea['datetime'] >= pd.Timestamp(date(year+1,1,1))].index, inplace=True)
+
+dfwea.sample(5)
+```
+![Weather](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Data_Prepare_For_Models_Weather.PNG)
+
+**Insert ``datetime`` column in Taxis dataset**<br>
+I lost this column when creating the multi index so I need to put it back in order to perform the MERGE on ``datetime``.
+```python
+# I will take the 'datetime' sequence from the Weather data frame
+datetime_col = dfwea.copy()
+datetime_col.drop(columns=['precipitation'], inplace=True)
+
+# repeat values to have one hour per LocationID (67)
+datetime_col = pd.DataFrame(np.repeat(datetime_col.values,67))
+# rename column
+datetime_col = datetime_col.rename(columns={0:'datetime'})
+
+taxis_final = pd.concat([datetime_col,taxis_join], axis=1)
+taxis_final.head()
+```
+
+**Merge Taxis and Weather datasets**<br>
+```python
+df_merge = pd.merge(taxis_final, dfwea, on='datetime')
+# taxis dataframe and merged dataframe should have same number of rows
+
+df_merge.head()
+```

@@ -8,7 +8,7 @@ In this notebook I study, clean and transform the weather dataset ``./data/NOAA_
 
 It contains 124 fields, including hourly precipitation values from 2017, 2018 and 2019, which is what I am interested in.
 
-### Actions and insights:
+### Main actions and insights:
 1. The dataset was generally quite clean and had **36035 records**.
 2. I only explored these two columns: ``DATE`` and ``HourlyPrecipitation``.
 ```python
@@ -50,3 +50,29 @@ dfw.to_csv('../data/Data_Weather_Cleaned.csv', index = False, header=True)
 
 # 2_Taxis Data
 This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Taxis_Clean_Transform.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Taxis_Clean_Transform.ipynb).
+
+### Main actions and insights:
+1. I used ``bash`` to check the file size. It was to big (7,63 GB), so I compressed it to ``bz2`` (797 MB). Due to its size, I also used ``bash`` to count lines (84.399.020) and explore the first lines to check separator and header.
+    * Count lines. Result 84.399.020 lines.
+```bash
+!bzip2 2017_Yellow_Taxi_Trip_Data.csv
+!bzcat -c ./2019_Yellow_Taxi_Trip_Data.csv.bz2 | wc -l
+!bzcat ./2019_Yellow_Taxi_Trip_Data.csv.bz2 | head -n 5
+```
+2. In order to explore, clean and transform such a big dataset I took a 10.000 lines sample.
+```python
+year = 2017
+dfsample = pd.read_csv('../data/'+str(year)+'_Yellow_Taxi_Trip_Data.csv.bz2', sep=',',
+                       nrows=9999)
+dfsample = dfsample.rename(columns={'PULocationID':'LocationID'})
+```
+**3.** I found trips with 0 ``trip_distance`` (6%). I also found negative ``fare_amount`` values (0.9%). I consider these measurement errors so:
+    * I removed all trips with trip_distance < 0.06 (100 meters).
+    * I removed records with ``fare_amount`` values > 1$
+```python
+DistIndex_to_drop = dfsample[dfsample['trip_distance'] < 0.06].index
+dfsample.drop(DistIndex_to_drop, inplace=True)
+
+FareIndex_to_drop = dfsample[dfsample['fare_amount']<1].index
+dfsample.drop(FareIndex_to_drop, inplace=True)
+```

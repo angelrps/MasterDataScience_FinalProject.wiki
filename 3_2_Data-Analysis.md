@@ -334,4 +334,37 @@ sns.pairplot(df2[['pickups','day', 'hour', 'LocationID',
 ![pairwise relations](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_pairwise_relations_marked.PNG)
 
 # 7_Pickups in Rainy Day vs Not Rainy Days
+I have compared the average of pickups in rainy days vs not rainy days.<br>
+Against my hypothesis, **there seems not to be relation at all between rain and pickups.**
+
+```python
+df2 = df[['month', 'day', 'precipitation','pickups']]
+df2 = df2.groupby(['month', 'day']).mean().reset_index()
+
+# convert prediction variable y categorical. 0 = it didn´t rain. 1 = it rained.
+df2.loc[(df2.precipitation != 0),'precipitation']=1
+df2 = df2.groupby('precipitation')['pickups'].mean().reset_index()
+
+df2.head()
+```
+-|precipitation|pickups
+-|-|-
+0|0.0|174.62035
+1|1.0|174.873319
+
 # 8_Conclusions
+
+* I will not use features ``day`` and ``isweekend`` for predictions as they don´t add any information.
+* There is not a strong correlation between ``precipitation`` and ``pickups``. However, I have been working for a long time in scraping precipitation forecast values from *wunderground.com*, so I will train the models with and without precipitation and compare the results.
+* Pickups are strongly affected by USA Fededal Holidays. It is important to create an ``isholiday`` feature.
+* Number of pickups is very constant throughtout the year, with a small decrease of 15% in summer (July and August).
+* Number of pickups is also constant throughtout the weeks, with visible decreases on the main USA Federal Holidays.
+* The pickups evolution over a week is quite constant with small decreases on Sunday and Monday.
+* Pickups evolution over a day is where I see the biggest variation, with 250+ pickups at 18:00-19:00pm and 50 between 1:00-6:00am.
+* Important variables for prediction:
+    * ``dayofweek``
+    * ``hour``
+    * ``isholiday``
+    * ``LocationID``
+    * ``month``
+    * ``precipitation``

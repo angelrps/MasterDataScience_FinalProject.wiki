@@ -10,6 +10,10 @@
 * [3_Merge Taxis and Weather Data](#3_Merge-Taxis-and-Weather-Data)
     * [3_1_Fill missing LocationIDs in the Taxis dataset](#3_1_Fill-missing-LocationIDs-in-the-Taxis-dataset)
     * [3_2_Join Taxis and Weather datasets](#3_2_Join-Taxis-and-Weather-datasets)
+    * [3_3_Manage NaNs](#3_3_Manage-NaNs)
+    * [3_4_Everything put together](#3_4_Everything-put-together)
+        * [3_4_1_Define funcions](#3_4_1_Define-functions)
+        * [3_4_2_Run all and export to CSV](#3_4_2_Run-all-and-export-to-CSV)
 
 # 1_Weather Data
 This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Weather_Clean_Transform.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Weather_Clean_Transform.ipynb).
@@ -392,3 +396,140 @@ df_merge = pd.merge(taxis_final, dfwea, on='datetime')
 df_merge.head()
 ```
 ![taxis merged](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Data_Prepare_For_Models_Merged.PNG)
+
+## 3_3_Manage NaNs
+After filling the LocationID gaps, I need to manage the NaNs of the following variables:
+- ``pickups``: will be 0.
+- ``year``: will be calculated from ``datetime``
+- ``week``: will be calculated from ``datetime``
+- ``dayofweek``: will be calculated from ``datetime``
+- ``isweekend``: will be calculated from ``datetime``
+- ``isholiday``: will be calculated again with ``USFederalHolidayCalendar``
+
+```python
+df_merge['pickups'].fillna(0, inplace=True)
+df_merge['year'] = df_merge['datetime'].dt.year
+df_merge['week'] = df_merge['datetime'].dt.week
+df_merge['dayofweek'] = df_merge['datetime'].dt.dayofweek
+# isweekend
+mask = (df_merge['dayofweek'] == 5) | (df_merge['dayofweek'] == 6)
+df_merge['isweekend'] = np.where(mask, 1, 0)
+
+# isholiday: Create date time index calendar
+from pandas.tseries.holiday import USFederalHolidayCalendar as calendar
+
+drange = pd.date_range(start=str(year)+'-01-01', end=str(year)+'-12-31')
+cal = calendar()
+holidays = cal.holidays(start=drange.min(), end=drange.max())
+
+# isholiday: create new column 'date'
+df_merge['date'] = pd.to_datetime(df_merge['datetime'].dt.date)
+df_merge['isholiday'] = df_merge['datetime'].isin(holidays).astype(int)
+
+
+# isholiday: drop column 'date'
+df_merge.drop(columns=['date'], inplace=True)
+```
+
+## 3_4_Everything put together
+I create 3 functions to perform the steps above in a clean way everytime that I need to re-run the code.
+
+### 3_4_1_Define funcions
+- ``fill_locationids()``: Fill missing LocationIDs in the Taxis dataset.
+- ``join_taxis_and_weather()``: Join Taxis and Weather datasets.
+- ``prepare_data_for_models()``: process all the above for a specific year and export to CSV
+```python
+# FUNCTION TO FILL MISSING LOCATIONIDs IN THE TAXIS DATASET
+def fill_locationids(year):
+    # Manhattan LocationIDs: Create DataFrame
+    dfzones = pd.read_csv('../data/NY_taxi_zones.csv', sep=',',
+                          usecols=['LocationID', 'borough'])
+
+    dfzones = dfzones[dfzones['borough']=='Manhattan']\
+                    .drop(['borough'], axis=1)\
+                    .sort_values(by='LocationID')\
+                    .drop_duplicates('LocationID').reset_index(drop=True)
+
+    dfzones = pd.concat([dfzones]*8760).reset_index(drop=True)
+
+    # Manhattan LocationIDs: Prepare columns for Multi Index
+    a = pd.period_range(start=str(year)+'-01-01', end=str(year)+'-12-31T23:00', freq='H')
+    df_index = pd.DataFrame({'datetime':a})
+
+    df_index['month'] = df_index['datetime'].dt.month
+    df_index['day'] = df_index['datetime'].dt.day
+    df_index['hour'] = df_index['datetime'].dt.hour
+    df_index = df_index.drop(columns=['datetime'],inplace=False)
+    df_index = df_index.iloc[np.arange(len(df_index)).repeat(67)].reset_index(drop=True)
+    df_index['LocationID'] = dfzones['LocationID']
+
+    # Taxis: Import cleaned Dataset
+    dftax = pd.read_csv('../data/Data_Taxis_'+str(year)+'_Cleaned.csv', sep=',',
+                            #dtype = {"PULocationID" : "object"},
+                            parse_dates=['datetime'])
+
+    # Create Multi Index with groupby
+    dftax_g = dftax.groupby(['month','day','hour','LocationID']).sum()
+    df_index_g = df_index.groupby(['month','day','hour','LocationID']).sum()
+
+    # Perform the JOIN
+    taxis_join = dftax_g.join(df_index_g, how='right').reset_index()
+    return taxis_join
+
+# FUNCTION TO JOIN TAXIS AND WEATHER DATASETS
+def join_taxis_and_weather(year, taxis_join):
+    # Import WEATHER DATASET to dataframe.
+    dfwea = pd.read_csv('../data/Data_Weather_Cleaned.csv', sep=',',
+                            parse_dates=['datetime'])
+
+    # Filter one year data
+    dfwea.drop(dfwea[dfwea['datetime'] < pd.Timestamp(date(year,1,1))].index, inplace=True)
+    dfwea.drop(dfwea[dfwea['datetime'] >= pd.Timestamp(date(year+1,1,1))].index, inplace=True)
+
+    # I will take the 'datetime' sequence from the Weather data frame
+    datetime_col = dfwea.copy()
+    datetime_col.drop(columns=['precipitation'], inplace=True)
+
+    # repeat values to have one hour per LocationID (67)
+    datetime_col = pd.DataFrame(np.repeat(datetime_col.values,67))
+    # rename column
+    datetime_col = datetime_col.rename(columns={0:'datetime'})
+
+    taxis_final = pd.concat([datetime_col,taxis_join], axis=1)
+
+    df_merge = pd.merge(taxis_final, dfwea, on='datetime')
+
+    # Manage NaNs
+    df_merge['pickups'].fillna(0, inplace=True)
+    df_merge['year'] = df_merge['datetime'].dt.year
+    df_merge['week'] = df_merge['datetime'].dt.week
+    df_merge['dayofweek'] = df_merge['datetime'].dt.dayofweek
+    # isweekend
+    mask = (df_merge['dayofweek'] == 5) | (df_merge['dayofweek'] == 6)
+    df_merge['isweekend'] = np.where(mask, 1, 0)
+
+    # isholiday: Create date time index calendar
+    drange = pd.date_range(start=str(year)+'-01-01', end=str(year)+'-12-31')
+    cal = calendar()
+    holidays = cal.holidays(start=drange.min(), end=drange.max())
+
+    # isholiday: create new column 'date'
+    df_merge['date'] = pd.to_datetime(df_merge['datetime'].dt.date)
+    df_merge['isholiday'] = df_merge['datetime'].isin(holidays).astype(int)
+
+
+    # isholiday: drop column 'date'
+    df_merge.drop(columns=['date'], inplace=True)
+    return df_merge
+
+# FUNCTION TO PROCESS ALL THE ABOVE FOR A SPECIFIC YEAR AND EXPORT TO CSV
+def prepare_data_for_models(year):
+    filename = 'Data_Cleaned_'+str(year)+'_To_Model.csv'
+    print('PROCESSING '+ filename + '...')
+    df_fill_locationids = fill_locationids(year)
+    df_merged = join_taxis_and_weather(year, df_fill_locationids)
+    df_merged.to_csv('../data/'+filename, index = False, header=True)
+    print(filename + ' has been SAVED!')
+```
+
+### 3_4_2_Run all and export to CSV

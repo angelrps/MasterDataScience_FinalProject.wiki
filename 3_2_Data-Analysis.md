@@ -295,10 +295,27 @@ sns.regplot(df_grouped['precipitation'], df_grouped['pickups'], ax=ax[2])
 
 fig.show()
 ```
+## AQUI FALTA UN GRÁFICO
 
+**Third approach, removing outliers above ``0.5`` precipitation.**
+The scatter plot is very clear: **there is no correlation between precipitation and pickups.**
 
+```python
+filter1 = df2['precipitation'] > 0
+filter2 = df2['precipitation'] < 0.5
+df2_prec = df2[filter1 & filter2]
+df_grouped = df2_prec[['datetime', 'pickups', 'precipitation']]
+df_grouped = df_grouped.groupby('precipitation').mean().reset_index()
 
+fig, ax =plt.subplots(1,3,figsize=(15,5))
 
+sns.regplot(df_grouped['precipitation'], df_grouped['pickups'], ax=ax[2])
+sns.boxplot(data=df2_prec, y='precipitation', ax=ax[1])
+sns.distplot(df2_prec['precipitation'], ax=ax[0])
+fig.show()
+```
+
+## AQUI FALTA UN GRÁFICO
 
 # 6_Pairwise Relationships
 

@@ -4,7 +4,7 @@ Once the data is cleaned and I have extracted the necessary features, I proceed 
 * [2_Histogram Comparison Pickups per Zone](#2_Histogram-Comparison-Pickups-per-Zone)
 * [3_Map, pickups by zone](#3_Map,-pickups-by-zone)
 * [4_Linear Chart Pickups evolution over time](#4_Linear-Chart-Pickups-evolution-over-time)
-* [5_Scatter Plot, Relation between Precipitation and Pickups](#5_Scatter-Plot,-Relation-between-Precipitation-and-Pickups)
+* [5_Scatter Plot Relation between Precipitation and Pickups](#5_Scatter-Plot-Relation-between-Precipitation-and-Pickups)
 * [6_Pairwise Relationships](#6_Pairwise-Relationships)
 * [7_Pickups in Rainy Day vs Not Rainy Days](#7_Pickups-in-Rainy-Day-vs-Not-Rainy-Days)
 * [8_Conclusions](#8_Conclusions)
@@ -257,11 +257,11 @@ plt.show()
 ```
 ![evolution day](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_Evolution_Day.PNG)
 
-# 5_Scatter Plot, Relation between Precipitation and Pickups
+# 5_Scatter Plot Relation between Precipitation and Pickups
 ## ELIMINAR COMENTARIO EN ESPAÑOL SOBRE OUTLIERS DE PRECIPITACION
 I created this set of plots to find a correlation between ``precipitation`` and ``pickups``. My hypothesis is that there are more pickups in rainy days, because people that usually walk are more likely to get a taxi.
 
-**First approach, plotting all the data**
+### First approach, plotting all the data
 The scatter plot does not show a clear relation between 'precipitation' and 'pickups'.<br>
 The Histogram and Boxplot show that the mayority of the days it does not rain.
 
@@ -277,9 +277,9 @@ sns.regplot(df_grouped['precipitation'], df_grouped['pickups'], ax=ax[2])
 
 fig.show()
 ```
-## AQUI FALTA UN GRÁFICO
+![pickups vs prec 1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_PrepVSPickups_1.PNG)
 
-**Second approach, plotting only days with precipitation**
+### Second approach, plotting only days with precipitation
 I don´t still see any correlation.
 
 ```python
@@ -295,9 +295,9 @@ sns.regplot(df_grouped['precipitation'], df_grouped['pickups'], ax=ax[2])
 
 fig.show()
 ```
-## AQUI FALTA UN GRÁFICO
+![pickups vs prec 2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_PrepVSPickups_2.PNG)
 
-**Third approach, removing outliers above ``0.5`` precipitation.**
+### Third approach, removing outliers above ``0.5`` precipitation
 The scatter plot is very clear: **there is no correlation between precipitation and pickups.**
 
 ```python
@@ -315,7 +315,7 @@ sns.distplot(df2_prec['precipitation'], ax=ax[0])
 fig.show()
 ```
 
-## AQUI FALTA UN GRÁFICO
+![pickups vs prec 3](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_PrepVSPickups_3.PNG)
 
 # 6_Pairwise Relationships
 

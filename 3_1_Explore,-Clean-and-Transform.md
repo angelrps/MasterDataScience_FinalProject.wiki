@@ -133,4 +133,4 @@ dfsample['isholiday'] = dfsample['datetime'].isin(holidays).astype(int)
     # 8.4 drop column 'date'
 dfsample.drop(['date'], axis=1, inplace=True)
 ```
-https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Data_Taxis_Clean_Transform_FinalDataFrame.png
+![data frame taxis image](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Data_Taxis_Clean_Transform_FinalDataFrame.png)

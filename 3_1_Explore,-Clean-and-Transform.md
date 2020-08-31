@@ -4,7 +4,7 @@
     * [2_2_Prepare a sample file](#2_2_Prepare-a-sample-file)
     * [2_3_Study, Clean and Transform data](#2_3_Study-Clean-and-Transform-data)
     * [2_4_Adjust the code to work with Big Data](#2_4_Adjust-the-code-to-work-with-Big-Data)
-        * [2_4_1_Define functions](2_4_1_Define-functions)
+        * [2_4_1_Define functions](#2_4_1_Define-functions)
         * [2_4_2_Test functions and sanity check](#2_4_2_Test-functions-and-sanity-check)
 
 # 1_Weather Data

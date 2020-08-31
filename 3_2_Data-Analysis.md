@@ -318,8 +318,20 @@ fig.show()
 ![pickups vs prec 3](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_PrepVSPickups_3.PNG)
 
 # 6_Pairwise Relationships
+As the number of pickups is very stable over time, I will analyse only one month (so it runs faster in my computer).<br>
+Relations found:
 
+- **Pickups - iswweekend**. There are more pickups during the weekend.
+- **Pickups - dayofweek**. There are more pickups on Saturday, Friday, Thursday. In this order. It is related to ``isweekend`` but it contains more granularity about pickups distribution so I will keep this variable and remove ``is weekend``.
+- **Pickups - hour**. There are more pickups between 23:00 and 3:00. This could be because the is not public transport.
+- **Pickups - day**. There is a clear weekly pattern so this information is already given by ``dayofweek``. So I will remove ``day``.
 
+```python
+df2 = df[df['month'] == 2]
+sns.pairplot(df2[['pickups','day', 'hour', 'LocationID',
+       'dayofweek', 'isweekend', 'precipitation']])
+```
+![pairwise relations](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_pairwise_relations_marked.PNG)
 
 # 7_Pickups in Rainy Day vs Not Rainy Days
 # 8_Conclusions

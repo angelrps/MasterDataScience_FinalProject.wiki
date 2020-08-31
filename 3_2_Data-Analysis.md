@@ -196,7 +196,7 @@ plt.title('Pickups evolution over MONTHS')
 plt.ylim(bottom=0)
 plt.show()
 ```
-## AQUI FALTA UN GRÁFICO
+![evolution months](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_Evolution_Months.PNG)
 
 ## 4_2_Pickups evolution over Weeks
 This graph shows better how the taxi demand drops drastically on the USA Federal holidays:
@@ -215,7 +215,7 @@ plt.title('Pickups evolution over WEEKS')
 plt.ylim(bottom=0)
 plt.show()
 ```
-## AQUI FALTA UN GRÁFICO
+![evolution weeks](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_Evolution_Weeks.PNG)
 
 ## 4_3_Pickups evolution over a Single Week
 This graph shows the average number of pickups per weekday:
@@ -237,7 +237,7 @@ plt.title('Pickups evolution over A SINGLE WEEK')
 plt.ylim(bottom=0)
 plt.show()
 ```
-## AQUI FALTA UN GRÁFICO
+![evolution single week](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_Evolution_SingleWeek.PNG)
 
 ## 4_4_Pickups evolution over a Day
 This graph shows the average number of pickups over a day:
@@ -255,8 +255,7 @@ plt.title('Pickups evolution over A DAY')
 plt.ylim(bottom=0)
 plt.show()
 ```
-
-## AQUI FALTA UN GRÁFICO
+![evolution day](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_Evolution_Day.PNG)
 
 # 5_Scatter Plot, Relation between Precipitation and Pickups
 

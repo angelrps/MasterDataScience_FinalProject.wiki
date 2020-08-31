@@ -8,6 +8,8 @@
         * [2_4_2_Test functions and sanity check](#2_4_2_Test-functions-and-sanity-check)
     * [2_5_Run the program with Big Data](#2_5_Run-the-program-with-Big-Data)
 * [3_Merge Taxis and Weather Data](#3_Merge-Taxis-and-Weather-Data)
+    * [3_1_Fill missing LocationIDs in the Taxis dataset](#3_1_Fill-missing-LocationIDs-in-the-Taxis-dataset)
+    * [3_2_Join Taxis and Weather datasets](#3_2_Join-Taxis-and-Weather-datasets)
 
 # 1_Weather Data
 This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Weather_Clean_Transform.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Weather_Clean_Transform.ipynb).
@@ -283,3 +285,68 @@ The resulting output file is ``Data_Taxis_2019_Cleaned.csv`` which I will merge 
 
 # 3_Merge Taxis and Weather Data
 This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Prepare_For_Models.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Prepare_For_Models.ipynb).
+
+The purpose of this notebook is to merge ``Data_Taxis_2019_Cleaned.csv`` with ``Data_Weather_Cleaned.csv`` and create a dataset that is ready to be used by machine learning models: ``Data_Cleaned_2019_To_Model.csv``.
+
+## 3_1_Fill missing LocationIDs in the Taxis dataset
+It may occur that there were no pickups at all for a specific zone and time period. I will need to fill those missing time slots and LocationIDs with 0.00 so that the model learns that there were no pickups.
+
+In order to do this I need to prepare a Data Frame with LocationIDs and perform a LEFT JOIN with the Taxis dataset.
+```python
+# 1. Import Location and Borough columns form NY TAXI ZONES dataset
+dfzones = pd.read_csv('../data/NY_taxi_zones.csv', sep=',',
+                      usecols=['LocationID', 'borough'])
+
+# 2. Filter Manhattan zones
+dfzones = dfzones[dfzones['borough']=='Manhattan']\
+                .drop(['borough'], axis=1)\
+                .sort_values(by='LocationID')\
+                .drop_duplicates('LocationID').reset_index(drop=True)
+
+dfzones = pd.concat([dfzones]*8760).reset_index(drop=True)
+
+dfzones.head()
+```
+![LocationIDs DataFrame](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Data_Prepare_For_Models_LocationIDsDataFrame.PNG)
+
+After many "trial & error" I came to the conclusion that I needed to create a Multi Index based on ``month``, ``day``, ``hour`` and ``LocationID`` in order to perform the JOIN successfully. So I prepared the LocationIDs DataFrame for the Multi Index:
+```python
+year = 2019
+a = pd.period_range(start=str(year)+'-01-01', end=str(year)+'-12-31T23:00', freq='H')
+df_index = pd.DataFrame({'datetime':a})
+
+df_index['month'] = df_index['datetime'].dt.month
+df_index['day'] = df_index['datetime'].dt.day
+df_index['hour'] = df_index['datetime'].dt.hour
+df_index = df_index.drop(columns=['datetime'],inplace=False)
+df_index = df_index.iloc[np.arange(len(df_index)).repeat(67)].reset_index(drop=True)
+df_index['LocationID'] = dfzones['LocationID']
+
+df_index.head()
+```
+![LocationIDs MultiIndex](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Data_Prepare_For_Models_LocationIDsDataFrame_MultiIndex.PNG)
+
+
+**Import taxis dataset**
+```python
+year = 2019
+dftax = pd.read_csv('../data/Data_Taxis_'+str(year)+'_Cleaned.csv', sep=',',
+                        #dtype = {"PULocationID" : "object"},
+                        parse_dates=['datetime'])
+```
+**Create Multi Index with groupby**
+```python
+dftax_g = dftax.groupby(['month','day','hour','LocationID']).sum()
+df_index_g = df_index.groupby(['month','day','hour','LocationID']).sum()
+```
+
+**Perform the JOIN**
+This Join will fill the missing LocationIDs within the taxis dataset.
+```python
+taxis_join = dftax_g.join(df_index_g, how='right').reset_index()
+taxis_join.head()
+```
+![LocationIDs JOIN](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Data_Prepare_For_Models_JOIN.PNG)
+
+
+## 3_2_Join Taxis and Weather datasets

@@ -3,7 +3,9 @@
     * [2_1_Preliminary Works](#2_1_Preliminary-Works)
     * [2_2_Prepare a sample file](#2_2_Prepare-a-sample-file)
     * [2_3_Study, Clean and Transform data](#2_3_Study-Clean-and-Transform-data)
-    * [2_4_Adjust the code to work with Big Data](#Adjust-the-code-to-work-with-Big-Data)
+    * [2_4_Adjust the code to work with Big Data](#2_4_Adjust-the-code-to-work-with-Big-Data)
+        * [2_4_1_Define functions](2_4_1_Define-functions)
+        * [2_4_2_Test functions and sanity check](#2_4_2_Test-functions-and-sanity-check)
 
 # 1_Weather Data
 This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Weather_Clean_Transform.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Weather_Clean_Transform.ipynb).
@@ -146,3 +148,113 @@ This is how the data looks like now:<br>
 
 ## 2_4_Adjust the code to work with Big Data
 The Big Data approach is to run the code by file chunks and append the results at the end. I have to test this approach in smaller chunks, taken from the sample of 10000 rows.
+
+### 2_4_1_Define functions
+- ``get_manhattan_zones()``: returns array with Manhattan zones LocationIDs.
+- ``clean_data()``: returns clean DataFrame according to the studies above.
+- ``add_date_features()``: adds additional features to the clean DataFrame.
+- ``process_data_sample()``: process data sample in chunks making use of the previous functions.
+```python
+# FUNCTION TO GET MANHATTAN ZONES
+def get_manhattan_zones():
+    # 1. Import Location and Borough columns from NY TAXI ZONES dataset
+    dfzones = pd.read_csv('../data/NY_taxi_zones.csv', sep=',',
+                      usecols=['LocationID', 'borough'])
+
+    # 2. Filter Manhattan zones
+        # Drop Borough column
+        # Sort values
+        # Drop duplicates
+                    #.drop(['borough'], axis=1)\
+    dfManZon = dfzones[dfzones['borough']=='Manhattan']\
+                .sort_values(by='LocationID')\
+                .drop_duplicates('LocationID').reset_index(drop=True)
+
+    dfManZon_array = dfManZon.iloc[:,0].values
+    return dfManZon_array
+
+# FUNCTION TO CLEAN DATASET
+def clean_data(dfinput, yearinput, manhattan_zones_array):
+    
+    dfinput = dfinput.rename(columns={'PULocationID':'LocationID'})
+    dfinput.dropna(inplace=True)
+    DistIndex_to_drop = dfinput[dfinput['trip_distance'] < 0.06].index
+    dfinput.drop(DistIndex_to_drop, inplace=True)
+
+    FareIndex_to_drop = dfinput[dfinput['fare_amount']<1].index
+    dfinput.drop(FareIndex_to_drop, inplace=True)
+    
+    dfinput = dfinput.loc[dfinput['LocationID'].isin(manhattan_zones_array)]
+
+    dfinput = dfinput[['datetime','LocationID']].copy()
+
+    dfinput.drop(dfinput[dfinput['datetime'] < pd.Timestamp(dt(yearinput,1,1))].index, inplace=True)
+    dfinput.drop(dfinput[dfinput['datetime'] >= pd.Timestamp(dt(yearinput+1,1,1))].index, inplace=True)
+
+    dfinput.set_index('datetime', inplace=True) # Set timestamp as index
+    dfinput = dfinput.to_period("H") # convert DATE to 1 hour PERIODS
+    dfinput.sort_values(['datetime', 'LocationID'], inplace=True)
+    dfinput['pickups'] =1
+    
+    dfinput=dfinput.groupby(['datetime', 'LocationID'])['pickups'].sum().reset_index()
+    dfinput['datetime'] = dfinput['datetime'].dt.to_timestamp()
+    
+    return dfinput
+
+# FUNCTION TO ADD DATE FEATURES TO DATASET
+def add_date_features(dfinput, yearinput):
+    
+    dfinput['year'] = dfinput['datetime'].dt.year
+    dfinput['month'] = dfinput['datetime'].dt.month
+    dfinput['day'] = dfinput['datetime'].dt.day
+    dfinput['hour'] = dfinput['datetime'].dt.hour
+    dfinput['week'] = dfinput['datetime'].dt.week
+    dfinput['dayofweek'] = dfinput['datetime'].dt.dayofweek
+
+    mask = (dfinput['dayofweek'] == 5) | (dfinput['dayofweek'] == 6)
+    dfinput['isweekend'] = np.where(mask, 1, 0)
+
+    drange = pd.date_range(start=str(yearinput)+'-01-01', end=str(yearinput)+'-12-31')
+    cal = calendar()
+    holidays = cal.holidays(start=drange.min(), end=drange.max())
+        # 6.3 create new columns 'date' and 'isholiday'
+    dfinput['date'] = pd.to_datetime(dfinput['datetime'].dt.date)
+    dfinput['isholiday'] = dfinput['datetime'].isin(holidays).astype(int)
+    
+    dfinput.drop(['date'], axis=1, inplace=True)
+    
+    return dfinput
+
+# FUNTION TO PROCESS DATA SAMPLE IN CHUNKS AND SAVE A CSV
+def process_data_sample(yearIN, manhattan_zones_array):
+    
+    # 1. Get iterator with 3000 chunksize
+    dfsi = pd.read_csv('../data/'+str(yearIN)+'_Yellow_Taxi_Trip_Data.csv.bz2', sep=',',
+                       usecols=['tpep_pickup_datetime','PULocationID','trip_distance','fare_amount'],
+                       nrows=9999,
+                       chunksize=3000,
+                       parse_dates={'datetime':['tpep_pickup_datetime']})
+    
+    # 2. Declare empty DataFrame to store results of each chunk
+    all_chunks=pd.DataFrame()
+
+    # 3. Iterate through chunks and append results
+    for i, dfs in enumerate(dfsi):
+        print(i, len(dfs))
+
+        # clean dataset
+        result = clean_data(dfs, yearIN, manhattan_zones_array)
+
+        all_chunks=all_chunks.append(result)
+
+    # The chunks may be just part of a single day so I need to sort and groupby again
+    result_all = all_chunks.sort_values(['datetime', 'LocationID']). \
+                                        groupby(['datetime', 'LocationID'])['pickups'].sum().reset_index()
+    # add date features to dataset
+    add_date_features(result_all, yearIN)
+    
+    # save csv
+    result_all.to_csv('../data/Data_Taxis_'+str(yearIN)+'_Cleaned_TEST.csv', index = False, header=True)
+    return result_all
+```
+### 2_4_2_Test functions and sanity check

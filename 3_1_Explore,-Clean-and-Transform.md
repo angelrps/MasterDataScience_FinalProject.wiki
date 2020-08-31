@@ -6,6 +6,7 @@
     * [2_4_Adjust the code to work with Big Data](#2_4_Adjust-the-code-to-work-with-Big-Data)
         * [2_4_1_Define functions](#2_4_1_Define-functions)
         * [2_4_2_Test functions and sanity check](#2_4_2_Test-functions-and-sanity-check)
+    * [2_5_Run the program with Big Data](#2_5_Run-the-program-with-Big-Data)
 
 # 1_Weather Data
 This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Weather_Clean_Transform.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Weather_Clean_Transform.ipynb).
@@ -258,3 +259,21 @@ def process_data_sample(yearIN, manhattan_zones_array):
     return result_all
 ```
 ### 2_4_2_Test functions and sanity check
+I run the functions and see the result:
+```python
+year = 2019
+dfManZon_array = get_manhattan_zones()
+dfsample_test = process_data_sample(2019,dfManZon_array)
+dfsample_test.head()
+```
+I verify that ``dfsample`` and ``dfsample_test`` are the same, checking the following:
+- Shape.
+- Head and Tail.
+- Comparing the same random row from both DataFrames, they should be the same.
+
+## 2_5_Run the program with Big Data
+In order to process the whole dataset I just remove the line ``nrows=9999`` from ``read_csv()`` within the function
+
+```python
+def process_data(yearIN, manhattan_zones_array):
+```

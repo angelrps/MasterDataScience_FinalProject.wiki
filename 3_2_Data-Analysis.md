@@ -3,11 +3,11 @@ Once the data is cleaned and I have extracted the necessary features, I proceed 
 * [1_Preliminaries](#1_Preliminaries)
 * [2_Histogram Comparison Pickups per Zone](#2_Histogram-Comparison-Pickups-per-Zone)
 * [3_Map, pickups by zone](#3_Map,-pickups-by-zone)
-* [4_Linear Chart: Pickups evolution over time](#4_Linear-Chart,-Pickups-evolution-over-time)
+* [4_Linear Chart Pickups evolution over time](#4_Linear-Chart-Pickups-evolution-over-time)
 * [5_Scatter Plot, Relation between Precipitation and Pickups](#5_Scatter-Plot,-Relation-between-Precipitation-and-Pickups)
 * [6_Pairwise Relationships](#6_Pairwise-Relationships)
 * [7_Pickups in Rainy Day vs Not Rainy Days](#7_Pickups-in-Rainy-Day-vs-Not-Rainy-Days)
-* [8_Some conclusions](#8_Some-conclusions)
+* [8_Conclusions](#8_Conclusions)
 
 
 # 1_Preliminaries
@@ -61,9 +61,17 @@ df2.head()
 ![attached data](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_ZoneNameAttach.PNG)
 
 # 2_Histogram Comparison Pickups per Zone
+The plot shows Manhattan zones ordered by their average number of pickups over the year.
+
+Total sum of pickups:  11705.  
+Top 10 zones sum of pickups:  4389.  
+**The top 10 zones get 37% of the pickups**.  
+
+
 ```python
 df_grouped = df2[['zone', 'pickups']]
 df_grouped = df_grouped.groupby('zone').mean().sort_values('pickups', ascending=False).reset_index()
+display(df_grouped.head(10))
 
 pickups_by_zone = alt.Chart(df_grouped).mark_bar().encode(
     x=alt.X('zone',
@@ -77,3 +85,128 @@ pickups_by_zone = alt.Chart(df_grouped).mark_bar().encode(
 )
 pickups_by_zone
 ```
+## Aqui va una tabla y un gráfico.
+
+# 3_Map, pickups by zone
+The following cloropeth map shows Manhattan taxi zones by number of pickups. Top ten are highlighted in red.
+
+```python
+import geopandas as gpd
+
+# Get shape file. Only Manahattan borough
+df_shape = gpd.read_file('../data/taxi_zones/taxi_zones.shp').to_crs(epsg=3785)
+df_shape = df_shape.drop(['Shape_Area', 'Shape_Leng', 'OBJECTID'], axis=1)
+df_shape = df_shape[df_shape['borough'] == 'Manhattan']
+
+# Get the average 'pickups' by 'LocationID' and cast the number to integer
+df3 = df[['LocationID', 'pickups']]
+df3 = df3.groupby('LocationID').mean().reset_index()
+df3 = df3.astype({"pickups": int})
+
+# Merge 'pickups' with geometry
+df_shape_merged = df3.merge(df_shape, left_on='LocationID', right_on='LocationID')
+df_shape_merged.head(3)
+```
+## Aqui va una tabla
+
+```python
+from bokeh.plotting import figure
+from bokeh.models import ColumnDataSource, LinearColorMapper, HoverTool
+from bokeh.palettes import Cividis256 as palette
+from bokeh.io import output_notebook, show
+from shapely.geometry import Polygon, MultiPolygon
+output_notebook()
+
+# Funtion to transform geometry polygons into 'X' and 'Y' coordinates
+def XY_from_shape(shape_data):
+    data = []
+    for zonename, LocationID, shape, pickups in shape_data[["zone", "LocationID", "geometry", "pickups"]].values:
+        #If shape is polygon, extract X and Y coordinates of boundary line:
+        if isinstance(shape, Polygon):
+            X, Y = shape.boundary.xy
+            X = [int(x) for x in X]
+            Y = [int(y) for y in Y]
+            data.append([LocationID, zonename, X, Y, pickups])
+
+        #If shape is Multipolygon, extract X and Y coordinates of each sub-Polygon:
+        if isinstance(shape, MultiPolygon):
+            for poly in shape:
+                X, Y = poly.boundary.xy
+                X = [int(x) for x in X]
+                Y = [int(y) for y in Y]
+                data.append([LocationID, zonename, X, Y, pickups])
+
+    #Create new DataFrame with X an Y coordinates separated:
+    shape_data = pd.DataFrame(data, columns=["LocationID", "ZoneName", "X", "Y", 'pickups'])
+    return shape_data
+
+# Get Manhattan geometry and top10 zones geometry
+shape_data = XY_from_shape(df_shape_merged)
+top10 = shape_data.sort_values('pickups', ascending=False)
+top10 = top10[:10]
+
+
+# Create 'ColumnDataSource' object and 'LinearColorMapper'
+source = ColumnDataSource(shape_data)
+source_top10 = ColumnDataSource(top10)
+
+max_passengers_per_hour = df_shape_merged['pickups'].max()
+color_mapper = LinearColorMapper(palette=palette[::-1], high=max_passengers_per_hour, low=0)
+
+# Create 'figure'
+p = figure(title="Taxi Zones by number of pickups (top 10 in red)",
+           plot_width=450, plot_height=750,
+           toolbar_location=None,
+           tools='pan,wheel_zoom,box_zoom,reset,save')
+
+# Create 'patches'
+patches = p.patches(xs="X", ys="Y", source=source,
+                  fill_color={'field': 'pickups', 'transform': color_mapper},
+                  line_color="black")
+
+patches_top10 = p.patches(xs="X", ys="Y", source=source_top10,
+                  fill_color={'field': 'pickups', 'transform': color_mapper},
+                  line_color="red", line_width=3)
+
+# Create hover efect
+hovertool = HoverTool(tooltips=[('ZoneName:', "@ZoneName"),
+                                ("pickups:", "@pickups")])
+p.add_tools(hovertool)
+show(p)
+```
+## Aqui va el choropleth map. CORREGIR ERRATA CLOROPETH EN NOTEBOOK
+
+# 4_Linear Chart Pickups evolution over time
+I have analysed pickups evolution over different periods of time looking for patterns.
+
+## 4_1_Pickups evolution over Months
+- The number of pickups over the year is quite constant.
+- The only variation is a small decrease of pickups over the Summer months: July and August. This can be interpretate as that most of the taxis are taken by new yorkers (not tourists), and in this period they travel away from the city.
+
+## 4_2_Pickups evolution over Weeks
+This graph shows better how the taxi demand drops drastically on the USA Federal holidays:
+- New Year's Day: January.
+- Independance Day: 4th July.
+- Labor Day: first Monday of September.
+- Thanksgiving: 4th Thursday of November.
+
+## 4_3_Pickups evolution over a Single Week
+This graph shows the average number of pickups per weekday:
+- Monday and Sunday are a bit quieter than the other days, but not much.
+
+## 4_4_Pickups evolution over a Day
+This graph shows the average number of pickups over a day:
+- 18:00 and 19:00 are the peak hours.
+- 1:00am to 6:00am the quieter.
+
+
+# 5_Scatter Plot, Relation between Precipitation and Pickups
+
+
+
+# 6_Pairwise Relationships
+
+
+
+# 7_Pickups in Rainy Day vs Not Rainy Days
+# 8_Conclusions

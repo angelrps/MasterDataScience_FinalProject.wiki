@@ -2,7 +2,8 @@
 * [2_Taxis Data](#2_Taxis-Data)
     * [2_1_Preliminary Works](#2_1_Preliminary-Works)
     * [2_2_Prepare a sample file](#2_2_Prepare-a-sample-file)
-    * [2_3_Study, Clean and Transform data](#2_3_Study,-Clean-and-Transform-data)
+    * [2_3_Study, Clean and Transform data](#2_3_Study-Clean-and-Transform-data)
+    * [2_4_Adjust the code to work with Big Data](#Adjust-the-code-to-work-with-Big-Data)
 
 # 1_Weather Data
 This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Weather_Clean_Transform.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Weather_Clean_Transform.ipynb).
@@ -142,3 +143,6 @@ dfsample.drop(['date'], axis=1, inplace=True)
 ```
 This is how the data looks like now:<br>
 ![data frame taxis image](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Data_Taxis_Clean_Transform_FinalDataFrame.png)
+
+## 2_4_Adjust the code to work with Big Data
+The Big Data approach is to run the code by file chunks and append the results at the end. I have to test this approach in smaller chunks, taken from the sample of 10000 rows.

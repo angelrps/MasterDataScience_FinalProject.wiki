@@ -183,6 +183,21 @@ I have analysed pickups evolution over different periods of time looking for pat
 - The number of pickups over the year is quite constant.
 - The only variation is a small decrease of pickups over the Summer months: July and August. This can be interpretate as that most of the taxis are taken by new yorkers (not tourists), and in this period they travel away from the city.
 
+```python
+# take 'datetime' and 'pickups' columns
+df_grouped = df2[['datetime', 'pickups']]
+
+# MONTHS DATA
+df_grouped_months = df_grouped.groupby('datetime').mean().resample('M').mean()
+
+# PLOT MONTHS
+df_grouped_months.plot(style="-o", figsize=(15,5))
+plt.title('Pickups evolution over MONTHS')
+plt.ylim(bottom=0)
+plt.show()
+```
+## AQUI FALTA UN GRÁFICO
+
 ## 4_2_Pickups evolution over Weeks
 This graph shows better how the taxi demand drops drastically on the USA Federal holidays:
 - New Year's Day: January.
@@ -190,15 +205,58 @@ This graph shows better how the taxi demand drops drastically on the USA Federal
 - Labor Day: first Monday of September.
 - Thanksgiving: 4th Thursday of November.
 
+```python
+# WEEKS DATA
+df_grouped_weeks = df_grouped.groupby('datetime').mean().resample('W').mean()
+
+# PLOT WEEKS
+df_grouped_weeks.plot(style="-o", figsize=(15,5))
+plt.title('Pickups evolution over WEEKS')
+plt.ylim(bottom=0)
+plt.show()
+```
+## AQUI FALTA UN GRÁFICO
+
 ## 4_3_Pickups evolution over a Single Week
 This graph shows the average number of pickups per weekday:
 - Monday and Sunday are a bit quieter than the other days, but not much.
+
+```python
+# WEEKDAY DATA
+df_grouped_weekday = df_grouped.groupby('datetime').mean().reset_index()
+# create a categorical list to order weekday index
+cats = [ 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+# define key to groupby: weekday
+key = df_grouped_weekday['datetime'].dt.weekday_name
+# groupby 'key' (weekday) and reorder index using categorical values
+df_grouped_weekday = df_grouped_weekday.groupby(key).mean().reindex(cats)
+
+# PLOT WEEKDAYS
+df_grouped_weekday.plot(style="-o", figsize=(15,5))
+plt.title('Pickups evolution over A SINGLE WEEK')
+plt.ylim(bottom=0)
+plt.show()
+```
+## AQUI FALTA UN GRÁFICO
 
 ## 4_4_Pickups evolution over a Day
 This graph shows the average number of pickups over a day:
 - 18:00 and 19:00 are the peak hours.
 - 1:00am to 6:00am the quieter.
 
+```python
+# HOURLY DATA
+df_grouped_hour = df_grouped.set_index('datetime')
+df_grouped_hour = df_grouped_hour.groupby(df_grouped_hour.index.map(lambda t: t.hour)).mean()
+
+# PLOT HOURS
+df_grouped_hour.plot(style="-o", figsize=(15,5))
+plt.title('Pickups evolution over A DAY')
+plt.ylim(bottom=0)
+plt.show()
+```
+
+## AQUI FALTA UN GRÁFICO
 
 # 5_Scatter Plot, Relation between Precipitation and Pickups
 

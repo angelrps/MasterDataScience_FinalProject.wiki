@@ -2,7 +2,7 @@ Once the data is cleaned and I have extracted the necessary features, I proceed 
 
 * [1_Preliminaries](#1_Preliminaries)
 * [2_Histogram Comparison Pickups per Zone](#2_Histogram-Comparison-Pickups-per-Zone)
-* [3_Map, pickups by zone](#3_Map,-pickups-by-zone)
+* [3_Map pickups by zone](#3_Map-pickups-by-zone)
 * [4_Linear Chart Pickups evolution over time](#4_Linear-Chart-Pickups-evolution-over-time)
 * [5_Scatter Plot Relation between Precipitation and Pickups](#5_Scatter-Plot-Relation-between-Precipitation-and-Pickups)
 * [6_Pairwise Relationships](#6_Pairwise-Relationships)
@@ -85,9 +85,10 @@ pickups_by_zone = alt.Chart(df_grouped).mark_bar().encode(
 )
 pickups_by_zone
 ```
-## Aqui va una tabla y un gráfico.
+![histogram table](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_Histogram_Table.PNG)
+![histogram](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_Histogram.PNG)
 
-# 3_Map, pickups by zone
+# 3_Map pickups by zone
 The following cloropeth map shows Manhattan taxi zones by number of pickups. Top ten are highlighted in red.
 
 ```python
@@ -107,7 +108,7 @@ df3 = df3.astype({"pickups": int})
 df_shape_merged = df3.merge(df_shape, left_on='LocationID', right_on='LocationID')
 df_shape_merged.head(3)
 ```
-## Aqui va una tabla
+![map table](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_Map_Table.PNG)
 
 ```python
 from bokeh.plotting import figure
@@ -174,14 +175,14 @@ hovertool = HoverTool(tooltips=[('ZoneName:', "@ZoneName"),
 p.add_tools(hovertool)
 show(p)
 ```
-## Aqui va el choropleth map. CORREGIR ERRATA CLOROPETH EN NOTEBOOK
+![map](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_Map.PNG)
 
 # 4_Linear Chart Pickups evolution over time
 I have analysed pickups evolution over different periods of time looking for patterns.
 
 ## 4_1_Pickups evolution over Months
 - The number of pickups over the year is quite constant.
-- The only variation is a small decrease of pickups over the Summer months: July and August. This can be interpretate as that most of the taxis are taken by new yorkers (not tourists), and in this period they travel away from the city.
+- The only variation is a small decrease of pickups over the Summer months: July and August. This can be interpretate as that most of the taxis are taken by new yorkers (not tourists), and in this period new yorkers travel away from the city.
 
 ```python
 # take 'datetime' and 'pickups' columns
@@ -200,7 +201,7 @@ plt.show()
 
 ## 4_2_Pickups evolution over Weeks
 This graph shows better how the taxi demand drops drastically on the USA Federal holidays:
-- New Year's Day: January.
+- New Year's Day: 1st of January.
 - Independance Day: 4th July.
 - Labor Day: first Monday of September.
 - Thanksgiving: 4th Thursday of November.
@@ -242,7 +243,7 @@ plt.show()
 ## 4_4_Pickups evolution over a Day
 This graph shows the average number of pickups over a day:
 - 18:00 and 19:00 are the peak hours.
-- 1:00am to 6:00am the quieter.
+- 1:00 am to 6:00 am the quieter.
 
 ```python
 # HOURLY DATA
@@ -258,7 +259,6 @@ plt.show()
 ![evolution day](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_Evolution_Day.PNG)
 
 # 5_Scatter Plot Relation between Precipitation and Pickups
-## ELIMINAR COMENTARIO EN ESPAÑOL SOBRE OUTLIERS DE PRECIPITACION
 I created this set of plots to find a correlation between ``precipitation`` and ``pickups``. My hypothesis is that there are more pickups in rainy days, because people that usually walk are more likely to get a taxi.
 
 ### First approach, plotting all the data
@@ -298,7 +298,7 @@ fig.show()
 ![pickups vs prec 2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_PrepVSPickups_2.PNG)
 
 ### Third approach, removing outliers above ``0.5`` precipitation
-The scatter plot is very clear: **there is no correlation between precipitation and pickups.**
+The scatter plot is very clear: **there is no correlation between ``precipitation`` and ``pickups``.**
 
 ```python
 filter1 = df2['precipitation'] > 0
@@ -349,8 +349,8 @@ df2.head()
 ```
 -|precipitation|pickups
 -|-|-
-0|0.0|174.62035
-1|1.0|174.873319
+0|0.0|127.548318
+1|1.0|131.911881
 
 # 8_Conclusions
 

@@ -258,6 +258,45 @@ plt.show()
 ![evolution day](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_Evolution_Day.PNG)
 
 # 5_Scatter Plot, Relation between Precipitation and Pickups
+## ELIMINAR COMENTARIO EN ESPAÑOL SOBRE OUTLIERS DE PRECIPITACION
+I created this set of plots to find a correlation between ``precipitation`` and ``pickups``. My hypothesis is that there are more pickups in rainy days, because people that usually walk are more likely to get a taxi.
+
+**First approach, plotting all the data**
+The scatter plot does not show a clear relation between 'precipitation' and 'pickups'.<br>
+The Histogram and Boxplot show that the mayority of the days it does not rain.
+
+```python
+df_grouped = df2[['datetime', 'pickups', 'precipitation']]
+df_grouped = df_grouped.groupby('precipitation').mean().reset_index()
+
+fig, ax =plt.subplots(1,3,figsize=(15,5))
+
+sns.distplot(df2['precipitation'], ax=ax[0])
+sns.boxplot(data=df2, y='precipitation', ax=ax[1])
+sns.regplot(df_grouped['precipitation'], df_grouped['pickups'], ax=ax[2])
+
+fig.show()
+```
+## AQUI FALTA UN GRÁFICO
+
+**Second approach, plotting only days with precipitation**
+I don´t still see any correlation.
+
+```python
+df2_prec = df2[df2['precipitation'] > 0]
+df_grouped = df2_prec[['datetime', 'pickups', 'precipitation']]
+df_grouped = df_grouped.groupby('precipitation').mean().reset_index()
+
+fig, ax =plt.subplots(1,3,figsize=(15,5))
+
+sns.distplot(df2_prec['precipitation'], ax=ax[0])
+sns.boxplot(data=df2_prec, y='precipitation', ax=ax[1])
+sns.regplot(df_grouped['precipitation'], df_grouped['pickups'], ax=ax[2])
+
+fig.show()
+```
+
+
 
 
 

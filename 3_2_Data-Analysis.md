@@ -1,7 +1,7 @@
 Once the data is cleaned and I have extracted the necessary features, I proceed to do visual analysis to get insights.
 
 * [1_Preliminaries](#1_Preliminaries)
-* [2_Histogram Comparison: Pickups per Zone](#2_Histogram-Comparison,-Pickups-per-Zone)
+* [2_Histogram Comparison Pickups per Zone](#2_Histogram-Comparison-Pickups-per-Zone)
 * [3_Map, pickups by zone](#3_Map,-pickups-by-zone)
 * [4_Linear Chart: Pickups evolution over time](#4_Linear-Chart,-Pickups-evolution-over-time)
 * [5_Scatter Plot, Relation between Precipitation and Pickups](#5_Scatter-Plot,-Relation-between-Precipitation-and-Pickups)
@@ -60,4 +60,20 @@ df2.head()
 
 ![attached data](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_ZoneNameAttach.PNG)
 
-# 2_Histogram Comparison: Pickups per Zone
+# 2_Histogram Comparison Pickups per Zone
+```python
+df_grouped = df2[['zone', 'pickups']]
+df_grouped = df_grouped.groupby('zone').mean().sort_values('pickups', ascending=False).reset_index()
+
+pickups_by_zone = alt.Chart(df_grouped).mark_bar().encode(
+    x=alt.X('zone',
+            sort=alt.Sort(field='pickups',
+                         order='descending')
+    ),
+    y='pickups',
+    tooltip='zone'
+).properties(
+    width=800
+)
+pickups_by_zone
+```

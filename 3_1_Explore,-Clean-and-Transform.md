@@ -7,6 +7,7 @@
         * [2_4_1_Define functions](#2_4_1_Define-functions)
         * [2_4_2_Test functions and sanity check](#2_4_2_Test-functions-and-sanity-check)
     * [2_5_Run the program with Big Data](#2_5_Run-the-program-with-Big-Data)
+* [3_Merge Taxis and Weather Data](#3_Merge-Taxis-and-Weather-Data)
 
 # 1_Weather Data
 This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Weather_Clean_Transform.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Weather_Clean_Transform.ipynb).
@@ -278,3 +279,7 @@ In order to process the whole dataset I just remove the line ``nrows=9999`` from
 def process_data(yearIN, manhattan_zones_array):
 ```
 The resulting output file is ``Data_Taxis_2019_Cleaned.csv`` which I will merge with ``Data_Weather_Clean.csv``.
+
+
+# 3_Merge Taxis and Weather Data
+This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Prepare_For_Models.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Prepare_For_Models.ipynb).

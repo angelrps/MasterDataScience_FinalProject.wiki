@@ -1,5 +1,8 @@
 * [1_Weather Data](#1_Weather-Data)
 * [2_Taxis Data](#2_Taxis-Data)
+    * [2_1_Preliminary Works](#2_1_Preliminary-Works)
+    * [2_2_Prepare a sample file](#2_2_Prepare-a-sample-file)
+    * [2_3_Study, Clean and Transform data](#2_3_Study,-Clean-and-Transform-data)
 
 # 1_Weather Data
 This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Weather_Clean_Transform.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Weather_Clean_Transform.ipynb).
@@ -51,7 +54,7 @@ dfw.to_csv('../data/Data_Weather_Cleaned.csv', index = False, header=True)
 # 2_Taxis Data
 This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Taxis_Clean_Transform.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Taxis_Clean_Transform.ipynb).
 
-### Main actions and insights:
+## 2_1_Preliminary Works
 **1.** I used ``bash`` to check the file size. It was to big (7,63 GB), so I compressed it to ``bz2`` (797 MB). Due to its size, I also used ``bash`` to count lines (84.399.020) and explore the first lines to check separator and header.
     * Count lines. Result 84.399.020 lines.
 ```bash
@@ -59,6 +62,8 @@ This section overviews the main actions and insights extracted from the notebook
 !bzcat -c ./2019_Yellow_Taxi_Trip_Data.csv.bz2 | wc -l
 !bzcat ./2019_Yellow_Taxi_Trip_Data.csv.bz2 | head -n 5
 ```
+
+## 2_2_Prepare a sample file
 **2.** In order to explore, clean and transform such a big dataset I took a 10.000 lines sample.
 ```python
 year = 2017
@@ -66,6 +71,8 @@ dfsample = pd.read_csv('../data/'+str(year)+'_Yellow_Taxi_Trip_Data.csv.bz2', se
                        nrows=9999)
 dfsample = dfsample.rename(columns={'PULocationID':'LocationID'})
 ```
+
+## 2_3_Study, Clean and Transform data
 **3.** I found trips with 0 ``trip_distance`` (6%). I also found negative ``fare_amount`` values (0.9%). I consider these measurement errors so:
     * I removed all trips with trip_distance < 0.06 (100 meters).
     * I removed records with ``fare_amount`` values > 1$
@@ -133,4 +140,5 @@ dfsample['isholiday'] = dfsample['datetime'].isin(holidays).astype(int)
     # 8.4 drop column 'date'
 dfsample.drop(['date'], axis=1, inplace=True)
 ```
+This is how the data looks like now:<br>
 ![data frame taxis image](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Data_Taxis_Clean_Transform_FinalDataFrame.png)

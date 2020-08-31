@@ -1,8 +1,1 @@
-3_1_Data Analysis
-
-
-* Jupyter Notebook as a workframe.
-* Python for data cleaning, engineering and modelling.
-* Matplotlib, Seaborn, Bokeh and Altair for data analysis and graphic representation.
-* Selenium Webdriver for web scraping.
-* Streamlit for webapp front-end.
+Once the data is cleaned and I have extracted the necessary features, I proceed to do visual analysis to get insights.

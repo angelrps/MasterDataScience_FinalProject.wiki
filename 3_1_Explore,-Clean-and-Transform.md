@@ -340,7 +340,7 @@ dftax_g = dftax.groupby(['month','day','hour','LocationID']).sum()
 df_index_g = df_index.groupby(['month','day','hour','LocationID']).sum()
 ```
 
-**Perform the JOIN**
+**Perform the JOIN**<br>
 This Join will fill the missing LocationIDs within the taxis dataset.
 ```python
 taxis_join = dftax_g.join(df_index_g, how='right').reset_index()

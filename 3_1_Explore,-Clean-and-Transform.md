@@ -12,7 +12,7 @@
     * [3_2_Join Taxis and Weather datasets](#3_2_Join-Taxis-and-Weather-datasets)
     * [3_3_Manage NaNs](#3_3_Manage-NaNs)
     * [3_4_Everything put together](#3_4_Everything-put-together)
-        * [3_4_1_Define funcions](#3_4_1_Define-functions)
+        * [3_4_1_Define functions](#3_4_1_Define-functions)
         * [3_4_2_Run all and export to CSV](#3_4_2_Run-all-and-export-to-CSV)
 
 # 1_Weather Data
@@ -434,7 +434,7 @@ df_merge.drop(columns=['date'], inplace=True)
 ## 3_4_Everything put together
 I create 3 functions to perform the steps above in a clean way everytime that I need to re-run the code.
 
-### 3_4_1_Define funcions
+### 3_4_1_Define functions
 - ``fill_locationids()``: Fill missing LocationIDs in the Taxis dataset.
 - ``join_taxis_and_weather()``: Join Taxis and Weather datasets.
 - ``prepare_data_for_models()``: process all the above for a specific year and export to CSV
@@ -533,3 +533,22 @@ def prepare_data_for_models(year):
 ```
 
 ### 3_4_2_Run all and export to CSV
+```python
+import pandas as pd
+import numpy as np
+import random
+from datetime import datetime as dt
+from datetime import date
+import matplotlib.pyplot as plt
+pd.options.display.max_columns = None
+pd.options.display.max_rows = None
+from pandas.tseries.holiday import USFederalHolidayCalendar as calendar
+
+prepare_data_for_models(2019)
+```
+```
+[OUT]
+PROCESSING Data_Cleaned_2019_To_Model.csv...
+Data_Cleaned_2019_To_Model.csv has been SAVED!
+```
+The output would be the file ``Data_Cleaned_2019_To_Model.csv`` that is ready to be used by machine learning models.

@@ -382,6 +382,7 @@ datetime_col = datetime_col.rename(columns={0:'datetime'})
 taxis_final = pd.concat([datetime_col,taxis_join], axis=1)
 taxis_final.head()
 ```
+![taxis final](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Data_Prepare_For_Models_TaxisFinal.PNG)
 
 **Merge Taxis and Weather datasets**<br>
 ```python
@@ -390,3 +391,4 @@ df_merge = pd.merge(taxis_final, dfwea, on='datetime')
 
 df_merge.head()
 ```
+![taxis merged](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Data_Prepare_For_Models_Merged.PNG)

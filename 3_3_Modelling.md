@@ -17,7 +17,7 @@ Finally I will pack de model using ``pickle`` so I can use it in the front end.
     * [3_1_First approach: simple models](#3_1_First-approach:-simple-models)
         * [Baseline model](#Baseline-model)
         * [Linear Regression](#Linear-Regression)
-        * [ffff](#ffff)
+        * [K Nearest Neighbour Regressor](#K Nearest Neighbour Regressor)
         * [Decision Tree Regressor](#Decision-Tree-Regressor)
 
     * [3_2_Second approach: using GridSearchCV](#3_2_Second-approach:-using-GridSearchCV)
@@ -335,7 +335,7 @@ compare_model_metrics([base_metrics,
 
 ![regression 2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_Regression2.PNG)
 
-### ffff
+### K Nearest Neighbour Regressor
 ```python
 from sklearn.neighbors import KNeighborsRegressor
 

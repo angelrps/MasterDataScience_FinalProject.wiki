@@ -11,6 +11,13 @@ I have used this code as a base to create the [Streamlit.ipynb](https://github.c
 * [2_Get Taxis Data from ML model](#2_Get-Taxis-Data-from-ML-model)
 * [3_Join & Transform Shape data with Taxis data](#3_Join-&-Transform-Shape-data-with-Taxis-data)
 * [4_Create Choropleth map with Bokeh](#4_Create-Choropleth-map-with-Bokeh)
-    * [4_1_Define Bokeh Elements](#4_1_Define Bokeh Elements)
+    * [4_1_Define Bokeh Elements](#4_1_Define-Bokeh-Elements)
     * [4_2_Interactivity](#4_2_Interactivity)
 
+# 0_Requirements
+# 1_Load and process Taxi Zones shape file
+# 2_Get Taxis Data from ML model
+# 3_Join & Transform Shape data with Taxis data
+# 4_Create Choropleth map with Bokeh
+## 4_1_Define Bokeh Elements
+## 4_2_Interactivity

@@ -17,7 +17,7 @@ Finally I will pack de model using ``pickle`` so I can use it in the front end.
     * [3_1_First approach: simple models](#3_1_First-approach:-simple-models)
         * [Baseline model](#Baseline-model)
         * [Linear Regression](#Linear-Regression)
-        * [K Nearest Neighbour Regressor](#K Nearest Neighbour Regressor)
+        * [K Nearest Neighbour Regressor](#K-Nearest-Neighbour-Regressor)
         * [Decision Tree Regressor](#Decision-Tree-Regressor)
 
     * [3_2_Second approach: using GridSearchCV](#3_2_Second-approach:-using-GridSearchCV)
@@ -424,6 +424,35 @@ Looking at the metrics we see that GridSearchCV has improved the results of KNN 
 ![KNN_Grid1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_KNN_Grid1.PNG)
 
 ### Decision Tree Regressor_GridSearchCV
+I have run ``GridSearchCV`` trying different range of values for ``max_depth`` (15-35) and ``min_samples_leaf`` (2-20).
+The model does not improve above those values.  
+The actual values chosen by GridSearchCV are:
+- ``max_depth = 28``
+- ``min_samples_leaf = 5``
+
+```python
+from sklearn.model_selection import GridSearchCV
+from sklearn.tree import DecisionTreeRegressor
+
+regd_grid = GridSearchCV(DecisionTreeRegressor(),
+                       param_grid={"max_depth":np.arange(25,35),
+                                  "min_samples_leaf":np.arange(2,10)},
+                       cv = 2,
+                       scoring = "neg_mean_absolute_error")
+
+# Train the model with the dataset
+regd_grid.fit(X_train,y_train)
+
+# Do predictions
+regd_grid_y_pred = regd_grid.predict(X_val)
+```
+#### Plot Actual vs Predicted values
+![DT Grid1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_DT_Grid1.PNG)
+
+#### Get metrics and Compare with previous models
+``GridSearchCV`` has slightly improved the previous Decision Tree model.
+![DT Grid2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_DT_Grid2.PNG)
+
 
 ## 3_3_Third approach: using Ensemble
 ### K Nearest Neighbour Regressor_Bagging

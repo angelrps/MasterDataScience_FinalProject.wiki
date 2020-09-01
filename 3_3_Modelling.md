@@ -327,10 +327,68 @@ Metrics confirm what the graphs are showing:
 
 The baseline model is clearly better than the sklearn``LinearRegression()``
 
+```python
+reg_metrics = get_metrics('Linear Regression',y_val, reg_y_pred)
+compare_model_metrics([base_metrics,
+                       reg_metrics])
+`` 
+
 ![regression 2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_Regression2.PNG)
 
 ### K Nearest Neighbour Regressor
+```python
+from sklearn.neighbors import KNeighborsRegressor
+
+# Create an instance.
+regk = KNeighborsRegressor(n_neighbors=2, weights = 'uniform')
+
+# Train the data
+regk.fit(X_train, y_train)
+
+# Do predictions
+regk_y_pred = regk.predict(X_val)
+```
+
+#### Plot Real vs Predicted values
+There is a significant improvement with KNN. It is visually noticeable in the bar plot, where the bars are more similar to each other.  
+The scatter plot shows a strong correlation between real values and predicted ones, visually better thant he baseline model.
+
+![KNN1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_KNN1.PNG)
+
+#### Get metrics and Compare with previous models
+``R2`` and ``R`` show a strong correlation between real values and predicted ones.
+Also, and error of 26 (``MAE``) or 50 (``RMSE``) it is relatively not that bad. In zones with and average of 300 pickups per hour may give us good predictions but in other zones with just 10-20 pickups per hour, the prediction may differ a lot from the reality.
+
+**Conclusion**: I am happy with ``R2`` and ``R`` values but I would like better ``MAE`` and ``RMSE`` numbers.
+
+K Nearest Neighbours has improved the base line model with:
+- R2 6% higher.
+- MAE 20% smaller.
+
+![KNN2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_KNN2.PNG)
+
 ### Decision Tree Regressor
+```python
+from sklearn.tree import DecisionTreeRegressor
+
+# Create an instance.
+regd = DecisionTreeRegressor (max_depth = 20,
+                              min_samples_leaf=15)
+# Train the data
+regd.fit(X_train, y_train)
+
+# Do predictions
+regd_y_pred = regd.predict(X_val)
+```
+#### Plot Actual vs Predicted values
+There is a bit of improvement in comparison with the KNN model.  
+It is not noticable in the bar plot but the scatter plot looks more dense, closer to the regression line.
+![Decission Tree 1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_DT1.PNG)
+
+#### Get metrics and Compare with previous models
+**Linear Regression** is the worst model, far away from the others.  
+**Decision Tree** beats **KNN** for a small but relevant amount.
+![Decission Tree 2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_DT2.PNG)
 
 ## 3_2_Second approach: using GridSearchCV
 ### K Nearest Neighbour Regressor_GridSearchCV

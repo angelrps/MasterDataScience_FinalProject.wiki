@@ -211,7 +211,7 @@ df = pd.read_csv('../data/Data_Cleaned_2019_To_Model.csv', sep=',',
 df = df[['month', 'hour', 'week', 'dayofweek', 'isholiday', 'LocationID', 'precipitation', 'pickups']]
 df.head()
 ```
-# AQUI VA UNA IMAGEN
+![import data](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_ImportData.PNG)
 
 **Separate Input and Output variables**.<br>
 
@@ -292,7 +292,7 @@ sns.regplot(y_val.head(5000), base_y_pred[:5000],
             .set_title('Baseline model: Actual vs Predicted')
 ```
 
-# AQUI VA UNA IMAGEN
+![baseline model](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_Baseline.PNG)
 
 ### Linear Regression
 ```python
@@ -317,6 +317,7 @@ sns.regplot(y_val.head(5000), reg_y_pred[:5000],
            scatter_kws={"color": "cornflowerblue"}, line_kws={"color": "red"}) \
             .set_title('Linear Regression: Actual vs Predicted')
 ```
+![regression 1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_Regression1.PNG)
 
 #### Get metrics and Compare with previous models
 
@@ -326,6 +327,7 @@ Metrics confirm what the graphs are showing:
 
 The baseline model is clearly better than the sklearn``LinearRegression()``
 
+![regression 2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_Regression2.PNG)
 
 ### K Nearest Neighbour Regressor
 ### Decision Tree Regressor

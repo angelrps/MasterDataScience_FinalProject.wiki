@@ -494,9 +494,53 @@ compare_model_metrics([base_metrics,
 ```
 ![KNN bagging](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_KNN_Bagging.PNG)
 
-
 ### Random Forest Regressor
+```python
+from sklearn.ensemble import RandomForestRegressor
+
+# n_jobs: to specify how many concurrent processes/threads should be used. For -1, all CPUs are used.
+regrf = RandomForestRegressor(max_depth=31,
+                              min_samples_leaf=5,
+                              n_estimators=50,
+                              n_jobs=-1)                            
+# Train the mdoel
+regrf.fit(X_train,y_train)
+
+# Do predictions
+regrf_y_pred = regrf.predict(X_val)
+```
+
+#### Get metrics and Compare with previous models
+BAM! With only 10 seconds of fitting time, **Random Forest** has beaten the **Decision Tree_GridSearchCV** by aproximately **8%**
+![RandomForest](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_RandomForest.png)
+
 ### Random Forest Regressor_GridSearchCV
+I use RandomizedSearchCV to find the best hyper parameters.
+```python
+from sklearn.model_selection import GridSearchCV
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import RandomizedSearchCV
+
+regrf_rscv= RandomizedSearchCV(RandomForestRegressor(),
+                       param_distributions={"max_depth":np.arange(25,35),
+                                  "min_samples_leaf":np.arange(2,10),
+                                  "n_estimators": (10,50,100,500)},
+                       cv = 2,
+                       scoring = "neg_mean_absolute_error",
+                       n_iter=5)
+
+# Train the model with the dataset
+regrf_rscv.fit(X_train,y_train)
+# Do predictions
+regrf_rscv_y_pred = regrf_rscv.predict(X_val)
+```
+
+#### Get metrics and Compare with previous models
+``RandomizedSearchCV`` combined with ``RandomForestRegressor`` has reduced the error (MAE and RMSE) by aproximtely **2%**.  
+It is worth to mention than the **fitting time is 28 times longer**: ``4min39s`` (RandomizedSearchCV) against ``10s`` (Random Forest).
+![RandomForest_Grid](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_RandomForest_Grid.png)
+
+
 ### Gradient Boosting Regressor
 
 # 4_Check if there is overfitting

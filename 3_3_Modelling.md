@@ -576,7 +576,7 @@ To check if there is overfitting I will do the following:
 - Compare metrics: should be similiar.
 - Plot Fitted Values vs Residuals: Mean should be zero.
 
-#### Compare *Test Predictions* with *Validation Predictions*
+### Compare *Test Predictions* with *Validation Predictions*
 Test Predictions should be similiar or a bit worse than Validation Predictions.  
 In this case Test Predictions are actually a bit better but not enough to be worried.  
 The scatter plot confirms this similarity and shows that **there is not overfitting**.
@@ -606,7 +606,7 @@ ax[1].set_ylabel("Predicted")
 
 ![overfitting 1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_Overfitting1.PNG)
 
-#### Compare metrics
+### Compare metrics
 
 In relation with the above point, the metrics obtained are also very similiar.
 ```python
@@ -622,7 +622,7 @@ compare_model_metrics([regGB_metrics_VAL,
 
 ![overfitting 2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_Overfitting2.PNG)
 
-#### Plot Fitted Values vs Residuals
+### Plot Fitted Values vs Residuals
 
 Finally, I am plotting Fitted Values vs Residuals for both validation and test datasets.  
 Residuals should be randomly scattered around zero. That means that the model´s predictions are correct and the independent variables are explaining everything they can.
@@ -671,3 +671,8 @@ ax[1].set_ylabel("Residuals")
 
 
 # 5_Pack model with Pickle
+Finally I will pack de model with ``pickle`` so I can use it in the front end.
+```python
+import pickle
+pickle.dump(regGB,open('./model_regGB.pickle','wb'))
+```

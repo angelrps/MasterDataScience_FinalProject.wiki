@@ -17,7 +17,7 @@ Finally I will pack de model using ``pickle`` so I can use it in the front end.
     * [3_1_First approach: simple models](#3_1_First-approach:-simple-models)
         * [Baseline model](#Baseline-model)
         * [Linear Regression](#Linear-Regression)
-        * [K Nearest Neighbour Regressor](#K-Nearest-Neighbour-Regressor)
+        * [ffff](#ffff)
         * [Decision Tree Regressor](#Decision-Tree-Regressor)
 
     * [3_2_Second approach: using GridSearchCV](#3_2_Second-approach:-using-GridSearchCV)
@@ -335,7 +335,7 @@ compare_model_metrics([base_metrics,
 
 ![regression 2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_Regression2.PNG)
 
-### K Nearest Neighbour Regressor
+### ffff
 ```python
 from sklearn.neighbors import KNeighborsRegressor
 
@@ -382,7 +382,7 @@ regd_y_pred = regd.predict(X_val)
 ```
 #### Plot Actual vs Predicted values
 There is a bit of improvement in comparison with the KNN model.  
-It is not noticable in the bar plot but the scatter plot looks more dense, closer to the regression line.
+The scatter plot looks more dense, closer to the regression line.
 ![Decission Tree 1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_DT1.PNG)
 
 #### Get metrics and Compare with previous models
@@ -392,6 +392,37 @@ It is not noticable in the bar plot but the scatter plot looks more dense, close
 
 ## 3_2_Second approach: using GridSearchCV
 ### K Nearest Neighbour Regressor_GridSearchCV
+I have tried different range of values for ``n_neighbors`` (2-10) and ``leaf_size`` (15-40).
+The model does not improve above those values.  
+The actual values chosen by GridSearchCV are:
+- ``n_neighbors = 3``
+- ``leaf_size = 22``
+
+```python
+from sklearn.model_selection import GridSearchCV
+from sklearn.neighbors import KNeighborsRegressor
+
+regk_grid = GridSearchCV(KNeighborsRegressor(),
+                       param_grid={"n_neighbors":np.arange(2,4),
+                                  "leaf_size":np.arange(15,25)},
+                       cv = 2,
+                       scoring = "neg_mean_absolute_error")
+
+# Train the model with the dataset
+regk_grid.fit(X_train,y_train)
+
+# Do predictions
+regk_grid_y_pred = regk_grid.predict(X_val)
+```
+
+#### Plot Actual vs Predicted values
+This time the scatter plot doesn´t look better than the previous model (Decision Tree)
+![KNN_Grid1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_KNN_Grid1.PNG)
+
+#### Get metrics and Compare with previous models
+Looking at the metrics we see that GridSearchCV has improved the results of KNN but the Decision Tree model is still better.
+![KNN_Grid1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_KNN_Grid1.PNG)
+
 ### Decision Tree Regressor_GridSearchCV
 
 ## 3_3_Third approach: using Ensemble

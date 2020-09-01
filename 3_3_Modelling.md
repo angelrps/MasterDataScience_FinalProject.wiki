@@ -383,11 +383,13 @@ regd_y_pred = regd.predict(X_val)
 #### Plot Actual vs Predicted values
 There is a bit of improvement in comparison with the KNN model.  
 The scatter plot looks more dense, closer to the regression line.
+
 ![Decission Tree 1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_DT1.PNG)
 
 #### Get metrics and Compare with previous models
 **Linear Regression** is the worst model, far away from the others.  
 **Decision Tree** beats **KNN** for a small but relevant amount.
+
 ![Decission Tree 2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_DT2.PNG)
 
 ## 3_2_Second approach: using GridSearchCV

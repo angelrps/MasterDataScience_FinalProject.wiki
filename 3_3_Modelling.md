@@ -187,23 +187,158 @@ def compare_model_metrics(mod_metric_list):
 ```
 
 # 1_Import dataset and select features
+I will start using data from the whole year 2019. If I need more training data I can use 2018 and 2017 as well.
+
+**Select columns of interest**
+According to the conclusions from the notebook ``Data_Analysis_01.ipynb``, I will use the following columns:
+
+- ``month``
+- ``hour``
+- ``week``
+- ``dayofweek``
+- ``isholiday``
+- ``LocationID``
+- ``precipitation``
+- ``pickups``
+
+```python
+# Import dataset
+df = pd.read_csv('../data/Data_Cleaned_2019_To_Model.csv', sep=',',                 
+                 dtype = {"LocationID" : "object"},
+                 parse_dates=['datetime'])
+
+#### Select columns of interest
+df = df[['month', 'hour', 'week', 'dayofweek', 'isholiday', 'LocationID', 'precipitation', 'pickups']]
+df.head()
+```
+# AQUI VA UNA IMAGEN
+
+**Separate Input and Output variables**.<br>
+
+INPUT variables: (must be Pandas DataFrame)
+- ``month``
+- ``hour``
+- ``week``
+- ``dayofweek``
+- ``isholiday``
+- ``LocationID``
+- ``precipitation``
+
+OUTPUT variable: (must be Pandas Series)
+- ``pickups``
+
+```python
+X = df[['month','hour','week','dayofweek','isholiday','LocationID','precipitation']]
+y = df['pickups']
+```
+
 # 2_Split data
+```python
+X_train, X_val, X_test, y_train, y_val, y_test = split_data(X,y)
+```
+```
+[OUT]
+X_train: 352152 (60.0%)
+y_train: 352152 (60.0%)
+X_val: 117384 (20.0%)
+y_val: 117384 (20.0%)
+X_test: 117384 (20.0%)
+y_test: 117384 (20.0%)
+```
+
 # 3_Models
-## [3_1_First approach: simple models]
-### [Baseline model]
-### [Linear Regression]
-### [K Nearest Neighbour Regressor]
-### [Decision Tree Regressor]
+## 3_1_First approach: simple models
+### Baseline model
+The baseline model will be the **average of pickups per zone, per hour**.<br>
+I will use this model to compare with the rest of the models and try to improve the results.
 
-## [3_2_Second approach: using GridSearchCV]
-### [K Nearest Neighbour Regressor_GridSearchCV]
-### [Decision Tree Regressor_GridSearchCV]
+#### Create model
+```python
+# select columns of interest from dataset
+basemodel = df[['hour', 'LocationID', 'pickups']]
 
-## [3_3_Third approach: using Ensemble]
-### [K Nearest Neighbour Regressor_Bagging]
-### [Random Forest Regressor]
-### [Random Forest Regressor_GridSearchCV]
-### Gradient Boosting Regressor]
+# groupby and calculate pickups average
+basemodel = basemodel.groupby(['hour', 'LocationID']).mean()
+```
+#### Create ``predict()`` function for baseline model
+```python
+def basemodel_predict(base, X_val):
+    # select columns of interest to use to get values from basemodel
+    X_val = X_val[['hour', 'LocationID']]
+    #X_val = X_val.head(10)
+    output = []
+    
+    # map average values from baseline model with validation data
+    # append those values to output series
+    for index, row in X_val.iterrows():
+        output.append(int(base.loc[(row['hour'], row['LocationID']), :]))
 
-# [4_Check if there is overfitting]
-# [5_Pack model with Pickle]
+    output_array = np.asarray(output)
+    return output_array
+```
+#### Get metrics and plot Actual vs Predicted values
+
+As a starting point, the baseline model gives "moderately good" results.  
+It allows us to predict 83% of the cases (R2 = 0.83) with an error of 34-64 (MAE and RMSE).  
+The graphs show that the actual and predicted values have the same tendency.
+
+```python
+base_metrics = get_metrics('Baseline Model',y_val, base_y_pred)
+
+plot_real_vs_pred('Baseline Model', y_val, base_y_pred)
+
+sns.regplot(y_val.head(5000), base_y_pred[:5000],
+           scatter_kws={"color": "cornflowerblue"}, line_kws={"color": "red"}) \
+            .set_title('Baseline model: Actual vs Predicted')
+```
+
+# AQUI VA UNA IMAGEN
+
+### Linear Regression
+```python
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import GridSearchCV
+
+# Create an instance of the model and train it
+reg = LinearRegression()
+reg.fit(X_train, y_train)
+
+# Do predictions
+reg_y_pred = reg.predict(X_val)
+```
+#### Plot Actual vs Predicted values
+I can see with the graphs that predictions are quite bad.  
+The scatter plot shows a weak correlation between real values and predictions.
+
+```python
+plot_real_vs_pred('Linear Regression', y_val, reg_y_pred)
+
+sns.regplot(y_val.head(5000), reg_y_pred[:5000],
+           scatter_kws={"color": "cornflowerblue"}, line_kws={"color": "red"}) \
+            .set_title('Linear Regression: Actual vs Predicted')
+```
+
+#### Get metrics and Compare with previous models
+
+Metrics confirm what the graphs are showing:
+- Weak correlation (0.33) between real values and predictions.
+- Errors of 110-150 (MAE-RMSE) are not good enough for the scale of the pickups variable.
+
+The baseline model is clearly better than the sklearn``LinearRegression()``
+
+
+### K Nearest Neighbour Regressor
+### Decision Tree Regressor
+
+## 3_2_Second approach: using GridSearchCV
+### K Nearest Neighbour Regressor_GridSearchCV
+### Decision Tree Regressor_GridSearchCV
+
+## 3_3_Third approach: using Ensemble
+### K Nearest Neighbour Regressor_Bagging
+### Random Forest Regressor
+### Random Forest Regressor_GridSearchCV
+### Gradient Boosting Regressor
+
+# 4_Check if there is overfitting
+# 5_Pack model with Pickle

@@ -456,6 +456,45 @@ regd_grid_y_pred = regd_grid.predict(X_val)
 
 ## 3_3_Third approach: using Ensemble
 ### K Nearest Neighbour Regressor_Bagging
+The calculation time is many times more than GridSearchCV:
+- More than 2 min to fit (GridSearchCV took seconds).
+- More than 4 min to get predictions (GridSearchCV took seconds).
+
+And the results have just improved the previous KNN model by 5%.  
+**Decision Tree_GridSearchCV is still the best model**.
+
+```python
+from sklearn.neighbors import KNeighborsRegressor
+from sklearn.ensemble import BaggingRegressor
+
+regk_bag=BaggingRegressor(base_estimator=KNeighborsRegressor(n_neighbors=3),
+                          n_estimators=100,oob_score=False)
+# Train the model
+regk_bag.fit(X_train,y_train)
+# Do predictions
+regk_bag_y_pred = regk_bag.predict(X_val)
+```
+
+#### Plot Actual vs Predicted values
+From this point the scatter plots are quite similiar so I won´t show them here. You can look at them inside the notebook [Modelling_01.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Modelling_01.ipynb).
+
+#### Get metrics and Compare with previous models
+``BaggingRegressor`` has slightly improved the previous KNN model with ``GridSearchCV``.
+
+```python
+regk_bag_metrics = get_metrics('KNN_Bagging', y_val, regk_bag_y_pred)
+
+compare_model_metrics([base_metrics,
+                       reg_metrics,
+                       regk_metrics,
+                       regd_metrics,
+                       regk_grid_metrics,
+                       regd_grid_metrics,
+                       regk_bag_metrics])
+```
+![KNN bagging](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_KNN_Bagging.PNG)
+
+
 ### Random Forest Regressor
 ### Random Forest Regressor_GridSearchCV
 ### Gradient Boosting Regressor

@@ -542,6 +542,33 @@ It is worth to mention than the **fitting time is 28 times longer**: ``4min39s``
 
 
 ### Gradient Boosting Regressor
+Lastly, I will try the Gradient Boosting Regressor model.
+
+```python
+from sklearn.ensemble import GradientBoostingRegressor
+
+regGB = GradientBoostingRegressor(max_depth=10,
+                                min_samples_leaf=3,
+                                n_estimators=200,
+                                learning_rate=0.1)
+# Train the model
+regGB.fit(X_train,y_train)
+# Do predictions
+regGB_y_pred = regGB.predict(X_val)
+```
+
+#### Get metrics and Compare with previous models
+Comparing with the previous best model (**Random Forest_RandomizedSearchCV**), **Gradient Boosting** has improved these metrics:
+- ``RMSE``: 10%
+- ``R2`` = 0.8%
+- ``R`` = 0.4% <br>
+
+And ``MAE`` is only 1% worse than *Random Forest_RandomizedSearchCV*.  
+So in average **I think Gradient Boosting is the best model and the one I will choose.**  
+
+NOTE: It is also by far the most expensive: 10 min fitting time against 4 min (Random Forest with RandomizedSearchCV) or Random Forest (10 seconds)
+![GradientBoosting](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_GradientBoosting.png)
+
 
 # 4_Check if there is overfitting
 # 5_Pack model with Pickle

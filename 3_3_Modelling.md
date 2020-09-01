@@ -571,4 +571,103 @@ NOTE: It is also by far the most expensive: 10 min fitting time against 4 min (R
 
 
 # 4_Check if there is overfitting
+To check if there is overfitting I will do the following:
+- Compare *Test Predictions* with *Validation Predictions*: plotting Actual vs Predicted
+- Compare metrics: should be similiar.
+- Plot Fitted Values vs Residuals: Mean should be zero.
+
+#### Compare *Test Predictions* with *Validation Predictions*
+Test Predictions should be similiar or a bit worse than Validation Predictions.  
+In this case Test Predictions are actually a bit better but not enough to be worried.  
+The scatter plot confirms this similarity and shows that **there is not overfitting**.
+```python
+# Get Validation and Test Predictions
+regGB_y_pred_VAL = regGB.predict(X_val)
+regGB_y_pred_TEST = regGB.predict(X_test)
+
+# Plot Actual vs Test Predictions and Actual vs Validation Predictions
+fig, ax =plt.subplots(1,2,figsize=(10,5))
+fig.suptitle('Gradient Boosting Model: Actual vs Predicted', fontsize=16, fontweight='bold')
+fig.tight_layout()
+fig.subplots_adjust(top=0.85, wspace=0.2)
+
+sns.regplot(y_val.head(5000), regGB_y_pred_VAL[:5000],ax=ax[0],
+           scatter_kws={"color": "cornflowerblue"}, line_kws={"color": "red"}) \
+            .set_title('Validation')
+sns.regplot(y_test.head(5000), regGB_y_pred_TEST[:5000],  ax=ax[1],
+           scatter_kws={"color": "cornflowerblue"}, line_kws={"color": "red"}) \
+            .set_title('Test')
+
+ax[0].set_xlabel("Actual")
+ax[0].set_ylabel("Predicted")
+ax[1].set_xlabel("Actual")
+ax[1].set_ylabel("Predicted")
+```
+
+![overfitting 1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_Overfitting1.PNG)
+
+#### Compare metrics
+
+In relation with the above point, the metrics obtained are also very similiar.
+```python
+# Get Validation and Test Metrics
+regGB_metrics_VAL = get_metrics('Gradient Boosting_VAL',
+                            y_val, regGB_y_pred_VAL)
+regGB_metrics_TEST = get_metrics('Gradient Boosting_TEST',
+                            y_test, regGB_y_pred_TEST)
+# Compare metrics
+compare_model_metrics([regGB_metrics_VAL,
+                       regGB_metrics_TEST])
+```
+
+![overfitting 2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_Overfitting2.PNG)
+
+#### Plot Fitted Values vs Residuals
+
+Finally, I am plotting Fitted Values vs Residuals for both validation and test datasets.  
+Residuals should be randomly scattered around zero. That means that the model´s predictions are correct and the independent variables are explaining everything they can.
+
+In my model everything looks good:
+- The mean is almost zero.
+- The points are randomly scatter around zero.
+
+Conclusion: **There is not overfitting**.
+
+```python
+from statsmodels.nonparametric.smoothers_lowess import lowess
+
+val_residuals = y_val - regGB_y_pred_VAL 
+test_residuals = y_test - regGB_y_pred_TEST 
+
+# print descriptive statistics
+print('Validation Residuals MEAN: ', val_residuals.mean())
+print('Test Residuals MEAN: ', test_residuals.mean())
+
+# Plot Actual vs Test Predictions and Actual vs Validation Predictions
+fig, ax =plt.subplots(1,2,figsize=(10,5))
+fig.suptitle('Gradient Boosting Model: Fitted values vs Residuals', fontsize=16, fontweight='bold')
+fig.tight_layout()
+fig.subplots_adjust(top=0.85, wspace=0.2)
+
+smoothed_val = lowess(val_residuals,y_val)
+smoothed_test = lowess(test_residuals,y_val)
+ax[0].plot(smoothed_val[:,0],smoothed_val[:,1],color = 'r')
+ax[1].plot(smoothed_test[:,0],smoothed_test[:,1],color = 'r')
+
+sns.regplot(y_val.head(5000), val_residuals[:5000],ax=ax[0],fit_reg=False,
+           scatter_kws={"color": "cornflowerblue"}, line_kws={"color": "red"}) \
+            .set_title('Validation')
+sns.regplot(y_test.head(5000), test_residuals[:5000],  ax=ax[1],fit_reg=False,
+           scatter_kws={"color": "cornflowerblue"}, line_kws={"color": "red"}) \
+            .set_title('Test')
+
+ax[0].set_xlabel("Fitted values")
+ax[0].set_ylabel("Residuals")
+ax[1].set_xlabel("Fitted values")
+ax[1].set_ylabel("Residuals")
+```
+
+![overfitting 3](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_Overfitting3.PNG)
+
+
 # 5_Pack model with Pickle

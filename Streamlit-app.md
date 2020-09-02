@@ -6,7 +6,7 @@ This 'waiting time' is the reason I have divided the work into two notebooks:
 
 This way I can keep ```Streamlit_JustRun.ipynb``` running (with the server open) while I do tests or edit the script ```.py``` file and see the changes in real time, without having to scrape data every time I change the script.
 
-* [```Streamlit.ipynb```](#Streamlit.ipynb)
+* [```Streamlit.ipynb```](#streamlitipynb)
     * [1_Requirements](#1_Requirements)
 
 # Streamlit.ipynb

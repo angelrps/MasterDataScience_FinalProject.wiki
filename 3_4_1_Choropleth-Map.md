@@ -262,4 +262,4 @@ show(layout)
 
 ## Reminder
 This is not final code, it is useful code that I have adapted to the Streamlit app.  
-Go to notebook [Streamlit.ipynb](Streamlit.ipynb) to see the evolution.
+Go to notebook [Streamlit.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Streamlit.ipynb) to see the evolution.

@@ -420,4 +420,4 @@ This notebook has just one cell.
 !streamlit run streamlit_app.py
 ```
 It will run the script created by the previous notebook (stored in ```./notebooks```) and return a URL.  
-You just have to open the URL in your preferred internet browser and enjoy the app!
+You just have to open the URL with your preferred internet browser and enjoy the app!

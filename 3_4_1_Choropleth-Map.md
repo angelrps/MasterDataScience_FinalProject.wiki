@@ -259,3 +259,7 @@ show(layout)
 ```
 
 ![frontend 9](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/FrontEnd_9.gif)
+
+## Reminder
+This is not final code, it is useful code that I have adapted to the Streamlit app.  
+Go to notebook [Streamlit.ipynb](Streamlit.ipynb) to see the evolution.

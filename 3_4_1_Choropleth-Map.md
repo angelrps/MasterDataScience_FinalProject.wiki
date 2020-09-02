@@ -1,4 +1,4 @@
-*This section overviews the main actions and insights extracted from the notebook. If you want to read/run the whole code feel free to open it up. It is fully commented: [FrontEnd_01.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/FrontEnd_01.ipynb).*
+*This section overviews the work done in the notebook [FrontEnd_01.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/FrontEnd_01.ipynb). If you want to read/run the whole code feel free to open it up. It is fully commented.*
 
 In this notebook I create/explore how to create the choropleth map that I want to show in my Streamlit app.  
 For this purpose I use **Bokeh**.

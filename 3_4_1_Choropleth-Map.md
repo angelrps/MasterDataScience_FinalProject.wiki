@@ -89,7 +89,173 @@ display(df_shape2.head())
 ![frontend 2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/FrontEnd_2.PNG)
 
 # 2_Get Taxis Data from ML model
+For the purpose of this notebook (explore/learn how to create the choropleth map) I will use the training dataset. 
+In the [``Streamlit.ipynb``](Streamlit.ipynb) notebook I implement a function to take and transform the **predicted data** the way it needs to be plotted.
+
+```python
+# 'df_taxis' should be a data frame returned by the ML model
+df_taxis = pd.read_csv('../data/Data_Taxis_2019_Cleaned.csv', sep=',',
+                      usecols=['hour','dayofweek','LocationID','pickups'])
+
+pickups = df_taxis.groupby(['hour','dayofweek','LocationID']).sum()
+print('Imported Predicted Data:', df_taxis.shape)
+display(pickups.head())
+```
+
+![frontend 3](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/FrontEnd_3.PNG)
+
 # 3_Join & Transform Shape data with Taxis data
+This step is necessary to give shape to the DataFrame so that it can be plotted.
+```python
+#pickups = pd.DataFrame(pickups)
+df_taxizones = df_shape2
+for hour in range(24):    
+    for dayofweek in range(7):
+        
+        #Get pickups and dropoff for this hour and weekday:
+        p = pd.DataFrame(pickups.loc[(hour, dayofweek)]).reset_index().rename(columns={"LocationID" : "LocationID"})
+       
+        #Add information of pickups and dropoff to the New York Taxi Zone DataFrame:
+        df_taxizones = pd.merge(df_taxizones, p, on="LocationID", how="left").fillna(0)
+        df_taxizones.rename(columns={"pickups" : "Passenger_%d_%d"%(dayofweek, hour)}, inplace=True) 
+        
+print('Processed Data for Plot Input: ',df_taxizones.shape)
+df_taxizones.head(2)
+```
+
+![frontend 4](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/FrontEnd_4.PNG)
+
 # 4_Create Choropleth map with Bokeh
+```python
+from bokeh.io import output_notebook, output_file, show
+from bokeh.plotting import figure
+from bokeh.models import HoverTool, Select, ColumnDataSource, WheelZoomTool, LogColorMapper, LinearColorMapper, ColorBar,BasicTicker
+from bokeh.palettes import Viridis256 as palette
+output_notebook()
+```
+
 ## 4_1_Define Bokeh Elements
+### ColumnDataSource
+``ColumnDataSource`` transforms the data into something that Bokeh and Java understand.
+```python
+df_taxizones["Passengers"] = df_taxizones["Passenger_0_7"]
+source = ColumnDataSource(df_taxizones)
+```
+
+### ColorMapper
+Y calculate the maximum number of passengers and then use this number to map the colors.
+```python
+# Calculate max of passengers
+max_passengers_per_hour = df_taxizones[filter(lambda x: "Passenger_" in x, df_taxizones.columns)].max().max()
+color_mapper = LinearColorMapper(palette=palette[::-1], high=max_passengers_per_hour, low=0)
+```
+
+### ColorBar
+```python
+color_bar = ColorBar(color_mapper = color_mapper,
+                     ticker = BasicTicker(),
+                    label_standoff=8,
+                     location=(0,0),
+                     orientation='vertical')
+```
+
+### Figure
+```python
+p = figure(title="New York Taxi Pickups",
+           plot_width=450, plot_height=750,
+           toolbar_location=None,
+           tools='pan,wheel_zoom,box_zoom,reset,save')
+p.xaxis.visible = False
+p.yaxis.visible = False
+
+p.xgrid.grid_line_color = None
+p.ygrid.grid_line_color = None
+
+#Get rid of zoom on axes:
+for t in p.tools:
+    if type(t) == WheelZoomTool:
+        t.zoom_on_axis = False
+```
+
+### Draw taxi zones as 'Patches'
+```python
+patches = p.patches(xs="X", ys="Y", source=source, fill_alpha=1,
+                  fill_color={'field': 'Passengers', 'transform': color_mapper},
+                  line_color="black", alpha=0.5)
+show(p)
+```
+
+![frontend 5](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/FrontEnd_5.PNG)
+
+### Add ``ColorBar`` to layout
+```python
+p.add_layout(color_bar, 'right')
+```
+
 ## 4_2_Interactivity
+### Add ``HoverTool``
+NOTE: use @ to access the attributes to show.
+```python
+hovertool = HoverTool(tooltips=[('Zone:', "@ZoneName"),
+                                ("Passengers:", "@Passengers")])
+p.add_tools(hovertool)
+show(p)
+```
+
+![frontend 6](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/FrontEnd_6.gif)
+
+### Add Slider widget for hourly periods
+```python
+from bokeh.models.widgets import Slider, RadioButtonGroup
+from bokeh.layouts import column, row, widgetbox
+slider = Slider(start=0, end=23, value=7, step=1, title="Hour", width=600)
+show(slider)
+```
+
+![frontend 7](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/FrontEnd_7.gif)
+
+### Add Radio Buttons for weekdays
+```python
+radiobuttons_weekday = RadioButtonGroup(
+    labels=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    active=0,
+    width=400)
+
+layout_widgets = column(slider, row(radiobuttons_weekday))
+show(layout_widgets)
+```
+
+![frontend 8](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/FrontEnd_8.gif)
+
+### Add interaction via JavaScript Callback
+NOTE: I won´t need to use this callback with Streamlit, but at the time I did this, I didn´t know.
+```python
+from bokeh.models.callbacks import CustomJS
+
+#Define callback-function with JavaScript Code:
+callback = CustomJS(args=dict(p=p, source=source, slider=slider,
+                             radiobuttons_weekday=radiobuttons_weekday),
+                    code="""
+                    
+//Get value of slider for hour:
+var hour = slider.value;
+
+//Get value of weekday:
+var weekday = radiobuttons_weekday.active;
+
+//Change data of "Passengers" column in data source to passenger data of the selected hour:
+source.data["Passengers"] = source.data["Passenger_" + weekday + "_" + hour];
+source.change.emit();
+                    
+                    """)
+
+#Bind Callback to value change of slider and radiobuttons:
+slider.js_on_change("value", callback)
+radiobuttons_weekday.js_on_change("active", callback)
+
+#Show all elements:
+layout = column(layout_widgets, p)
+show(layout)
+```
+
+![frontend 9](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/FrontEnd_9.gif)

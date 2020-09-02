@@ -16,7 +16,7 @@
         * [3_4_2_Run all and export to CSV](#3_4_2_Run-all-and-export-to-CSV)
 
 # 1_Weather Data
-*This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Weather_Clean_Transform.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Weather_Clean_Transform.ipynb).*
+***This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Weather_Clean_Transform.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Weather_Clean_Transform.ipynb).***
 
 In this notebook I study, clean and transform the weather dataset ``./data/NOAA_CentralPark_Weather.csv`` downloaded from [NOAA](https://www.ncdc.noaa.gov/cdo-web/datasets#LCD) (National Centers for Environmental Information).
 
@@ -63,7 +63,7 @@ dfw.to_csv('../data/Data_Weather_Cleaned.csv', index = False, header=True)
 ```
 
 # 2_Taxis Data
-*This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Taxis_Clean_Transform.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Taxis_Clean_Transform.ipynb).*
+***This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Taxis_Clean_Transform.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Taxis_Clean_Transform.ipynb).***
 
 ## 2_1_Preliminary Works
 **1.** I used ``bash`` to check the file size. It was to big (7,63 GB), so I compressed it to ``bz2`` (797 MB). Due to its size, I also used ``bash`` to count lines (84.399.020) and explore the first lines to check separator and header.
@@ -288,7 +288,7 @@ The resulting output file is ``Data_Taxis_2019_Cleaned.csv`` which I will merge 
 
 
 # 3_Merge Taxis and Weather Data
-*This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Prepare_For_Models.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Prepare_For_Models.ipynb).*
+***This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Data_Prepare_For_Models.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Data_Prepare_For_Models.ipynb).***
 
 The purpose of this notebook is to merge ``Data_Taxis_2019_Cleaned.csv`` with ``Data_Weather_Cleaned.csv`` and create a dataset that is ready to be used by machine learning models: ``Data_Cleaned_2019_To_Model.csv``.
 

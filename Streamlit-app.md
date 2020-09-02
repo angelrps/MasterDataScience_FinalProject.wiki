@@ -414,4 +414,9 @@ st.subheader("Pickups: " + selected_day + " between %i:00 and %i:00" % (hour, (h
 st.bokeh_chart(p)
 ```
 
-#```Streamlit_JustRun.ipynb```
+# Streamlit_JustRun.ipynb
+This notebook has just one cell.
+```python
+!streamlit run streamlit_app.py
+```
+It will run the script created by the previous notebook (stored in ```./notebooks```) and return a URL

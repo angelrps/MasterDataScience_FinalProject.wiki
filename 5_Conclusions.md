@@ -3,6 +3,7 @@
 - The project addresses a problem that is relevant nowadays. I think that the final result (a machine learning app) **serves the purpose** it was developed for.
 - It is **easy to use**. A taxi driver could easly install the dependencies on his computer and run it in a couple of seconds to look at the most demanding areas and plan his journey for the next 3 days.
 - It gives fairly **reliable predictions**. I must admit that, being my first machine learning project, I wasn´t expecting such good results in the models.
+- The data used in this project is easy to find, comes from a reliable source and it is kept up-to-date. This means that **this project could indeed be put in production and be maintained over the years**.
 
 # I could improve...
 

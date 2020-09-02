@@ -1,4 +1,4 @@
-*This section shows the work done in the notebook [Web_Scrapping_Weather.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Web_Scrapping_Weather.ipynb). If you want to read/run the whole code feel free to open it up. It is fully commented.*
+***This section shows the work done in the notebook [Web_Scrapping_Weather.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Web_Scrapping_Weather.ipynb). If you want to read/run the whole code feel free to open it up. It is fully commented.***
 
 In this notebook I have developed and tested the code to scrape weather data from *wunderground.com*. Once the code was working nicely, I have implemented a function that I can run within the ``streamlit_app.py`` script.
 

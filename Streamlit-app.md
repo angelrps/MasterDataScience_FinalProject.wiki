@@ -10,4 +10,7 @@ This way I can keep ```Streamlit_JustRun.ipynb``` running (with the server open)
     * [1_Requirements](#1_Requirements)
 
 # Streamlit.ipynb
+***If you want to read/run the whole code feel free to open the notebook: [Streamlit.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Streamlit.ipynb). It is fully commented.***
+
+
 ## 1_Requirements

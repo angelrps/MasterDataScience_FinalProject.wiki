@@ -143,7 +143,7 @@ source = ColumnDataSource(df_taxizones)
 ```
 
 ### ColorMapper
-Y calculate the maximum number of passengers and then use this number to map the colors.
+I calculate the maximum number of passengers and then use this number to map the colors.
 ```python
 # Calculate max of passengers
 max_passengers_per_hour = df_taxizones[filter(lambda x: "Passenger_" in x, df_taxizones.columns)].max().max()

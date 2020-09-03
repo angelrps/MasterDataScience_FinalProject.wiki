@@ -610,7 +610,7 @@ ax[1].set_ylabel("Predicted")
 
 ### Compare metrics
 
-In relation with the above point, the metrics obtained are also very similiar.
+In relation with the point above, the metrics obtained are also very similiar.
 ```python
 # Get Validation and Test Metrics
 regGB_metrics_VAL = get_metrics('Gradient Boosting_VAL',
@@ -631,9 +631,9 @@ Residuals should be randomly scattered around zero. That means that the model´s
 
 In my model everything looks good:
 - The mean is almost zero.
-- The points are randomly scatter around zero.
+- The points are randomly scattered around zero.
 
-Conclusion: **There is not overfitting**.
+Conclusion: **There is no overfitting**.
 
 ```python
 from statsmodels.nonparametric.smoothers_lowess import lowess

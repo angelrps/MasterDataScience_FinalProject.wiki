@@ -25,3 +25,5 @@ There are multiple environments on which you can execute the app and I am not ca
 3. Type ``streamlit run streamlit_app.py``.
 4. Copy the returned Network URL ``http://192.168.1.106:8501 `` and paste in your internet browser.
 5. That´s it! The app takes a couple of seconds to load. This is mainly due to the real time web-scraping.
+
+![runStreamlitApp](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/runStreamlitApp.gif)

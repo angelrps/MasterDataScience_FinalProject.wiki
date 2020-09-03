@@ -1,4 +1,4 @@
-*This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Modelling_01.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Modelling_01.ipynb).*
+***This section overviews the main actions and insights extracted from the notebook. If you want to read the whole code feel free to open it up. It is fully commented: [Modelling_01.ipynb](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/Modelling_01.ipynb).***
 
 In this notebook I study different predictive models. As the target variable is number of ``pickups``, I will use **regression** models.<br>
 
@@ -6,7 +6,7 @@ First, I will create a baseline model by calculating the average of pickups per 
 After that, I will use some regression models to compare with the baseline model and select the best one.
 Finally I will pack de model using ``pickle`` so I can use it in the front end.
 
-* [0_Create helper functions](#0_Create-helper-functions): this helper functiones will help me explore metrics and run the whole code quickly if I need to do several iterations.
+* [0_Create helper functions](#0_Create-helper-functions): this helper functions will help me explore metrics and run the whole code quickly if I need to do several iterations.
     * [``split_data()``](#split_data)
     * [``plot_real_vs_pred()``](#plot_real_vs_pred)
     * [``get_metrics()``](#get_metrics)

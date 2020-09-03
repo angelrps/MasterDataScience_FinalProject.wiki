@@ -351,13 +351,13 @@ regk_y_pred = regk.predict(X_val)
 
 #### Plot Real vs Predicted values
 There is a significant improvement with KNN. It is visually noticeable in the bar plot, where the bars are more similar to each other.  
-The scatter plot shows a strong correlation between real values and predicted ones, visually better thant he baseline model.
+The scatter plot shows a strong correlation between real values and predicted ones, visually better than  the baseline model.
 
 ![KNN1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_KNN1.PNG)
 
 #### Get metrics and Compare with previous models
 ``R2`` and ``R`` show a strong correlation between real values and predicted ones.
-Also, and error of 26 (``MAE``) or 50 (``RMSE``) it is relatively not that bad. In zones with and average of 300 pickups per hour may give us good predictions but in other zones with just 10-20 pickups per hour, the prediction may differ a lot from the reality.
+Also, an error of 26 (``MAE``) or 50 (``RMSE``) it is relatively not that bad. In zones with an average of 300 pickups per hour may give us good predictions but in other zones with just 10-20 pickups per hour, the prediction may differ a lot from the reality.
 
 **Conclusion**: I am happy with ``R2`` and ``R`` values but I would like better ``MAE`` and ``RMSE`` numbers.
 
@@ -387,7 +387,7 @@ The scatter plot looks more dense, closer to the regression line.
 ![Decission Tree 1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_DT1.PNG)
 
 #### Get metrics and Compare with previous models
-**Linear Regression** is the worst model, far away from the others.  
+**Linear Regression** is the worst model, by far from the others.  
 **Decision Tree** beats **KNN** for a small but relevant amount.
 
 ![Decission Tree 2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_DT2.PNG)
@@ -458,11 +458,11 @@ regd_grid_y_pred = regd_grid.predict(X_val)
 
 ## 3_3_Third approach: using Ensemble
 ### K Nearest Neighbour Regressor_Bagging
-The calculation time is many times more than GridSearchCV:
+The calculation time is much greater than GridSearchCV:
 - More than 2 min to fit (GridSearchCV took seconds).
 - More than 4 min to get predictions (GridSearchCV took seconds).
 
-And the results have just improved the previous KNN model by 5%.  
+And the results only improved the previous KNN model by 5%.  
 **Decision Tree_GridSearchCV is still the best model**.
 
 ```python
@@ -539,7 +539,7 @@ regrf_rscv_y_pred = regrf_rscv.predict(X_val)
 
 #### Get metrics and Compare with previous models
 ``RandomizedSearchCV`` combined with ``RandomForestRegressor`` has reduced the error (MAE and RMSE) by aproximtely **2%**.  
-It is worth to mention than the **fitting time is 28 times longer**: ``4min39s`` (RandomizedSearchCV) against ``10s`` (Random Forest).
+It is worth mentioning than the **fitting time is 28 times longer**: ``4min39s`` (RandomizedSearchCV) against ``10s`` (Random Forest).
 ![RandomForest_Grid](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_RandomForest_Grid.png)
 
 
@@ -581,7 +581,7 @@ To check if there is overfitting I will do the following:
 ### Compare *Test Predictions* with *Validation Predictions*
 Test Predictions should be similiar or a bit worse than Validation Predictions.  
 In this case Test Predictions are actually a bit better but not enough to be worried.  
-The scatter plot confirms this similarity and shows that **there is not overfitting**.
+The scatter plot confirms this similarity and shows that **there is no overfitting**.
 ```python
 # Get Validation and Test Predictions
 regGB_y_pred_VAL = regGB.predict(X_val)

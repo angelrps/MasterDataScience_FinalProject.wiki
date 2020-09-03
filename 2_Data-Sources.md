@@ -14,18 +14,18 @@ File |name|size
 Original | ``2019_Yellow_Taxi_Trip_Data.csv`` | 7,63 GB
 Compressed | ``2019_Yellow_Taxi_Trip_Data.csv.bz2`` | 797 MB
 
-Even compressed the dataset was too heavy to be hosted in GitHub but you can download it from my Google Drive here: [``2019_Yellow_Taxi_Trip_Data.csv.bz2``](https://drive.google.com/file/d/16g4C3YeAhTEr5Y-sJipCow0gYIrG3Erx/view?usp=sharing).
+Even compressed, the dataset was too heavy to be hosted in GitHub, but you can download it from my Google Drive here: [``2019_Yellow_Taxi_Trip_Data.csv.bz2``](https://drive.google.com/file/d/16g4C3YeAhTEr5Y-sJipCow0gYIrG3Erx/view?usp=sharing).
 
 ### Description
-My initial intention was to use data from Madrid taxis. I contacted Uber and Cabify asking for any data they could provide. Unfortunately, after several weeks and exchange of emails they rejected my request.
+My initial intention was to use data from taxis in Madrid. I contacted Uber and Cabify asking for any data they could provide. Unfortunately, after several weeks and exchange of emails they rejected my request.
 
-Then, I discover this amazing free public data source of New York City: [NYC Open Data](https://opendata.cityofnewyork.us/), and decided to go ahead with it.
+Then, I discovered this amazing free public data source of New York City: [NYC Open Data](https://opendata.cityofnewyork.us/), and decided to go ahead with it.
 
 There are several vehicles regulated by the New York City Taxi and Limousine Commission (TLC): yellow taxis, green taxis, commuter vans and paratransit vehicles. The TLC collects trip record information for each trip of those taxis and for-hire vehicles.
 
 Each of the four vehicle types have different client profiles and objectives. Yellow taxis are traditionally hailed by signaling to a driver who is on duty and seeking a passenger (street hail). Also, yellow taxis are the only vehicles permitted to respond to a street hail from a passenger in all five NY boroughs. **For this reason I decided to focus on yellow taxis. They would be the users of my app.**<br>
 
-I downloaded datasets from 2017, 2018 and 2019, in case I needed more training data, but only with **2019 data was enough to successfully train the models**.
+I downloaded datasets from 2017, 2018 and 2019, in case I needed more training data. However, **2019 data was enough to successfully train the models**.
 
 The dataset includes 17 fields (have a look at the [data dictionary here](https://data.cityofnewyork.us/api/views/2upf-qytp/files/4a7a18af-bfc8-43d1-8a2e-faa503f75eb5?download=true&filename=data_dictionary_trip_records_yellow.pdf)):
 *Field Name*|*Description*
@@ -69,7 +69,7 @@ There were relatively isolated small areas (a couple of islands) with zero picku
 The dataset includes a couple of fields but for the purpose of my project I was only interested in:
 
 * ``LocationID``: equivalent to the ``PULocationID`` from ``2019_Yellow_Taxi_Trip_Data.csv.bz2``.
-* ``borough``: New York City boroughs (EWR, Queens, Bronx, Manhattan, Staten Island). So I can filter just Manahttan data.
+* ``borough``: New York City boroughs (EWR, Queens, Bronx, Manhattan, Staten Island). So I can filter Manhattan data.
 
 
 # Polygon Shapefile
@@ -84,11 +84,11 @@ I requested this data (2017-2019) for free to the [NOAA](https://www.ncdc.noaa.g
 
 [``./data/NOAA_CentralPark_Weather.csv``](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/data/NOAA_CentralPark_Weather.csv)
 
-It contains 124 fields (you can check the data dictionary here: [``./data/LCD_documentation.pdf``](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/data/LCD_documentation.pdf)
+It contains 124 fields (you can check the data dictionary here: [``./data/LCD_documentation.pdf``](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/data/LCD_documentation.pdf))
 
 # Massive events
 Isolated massive events such as concerts or hockey games may centainly influence taxi demand in specific times and areas. I searched a lot on the internet and thought about how to include this information in my predictive models. The conclusions were the following:
-- It does not exist (or is extremly difficult to find) a centralized dataset with "Massive Event Venues", which includes capacity, events calendar, etc.
+- It does not exist (or is extremely difficult to find) a centralized dataset with "Massive Event Venues", which includes capacity, events calendar, etc.
 - I could manually create a list of main Manhattan venues and their capacity but it would take me a lot of time.
 - Even if I had this list, the events calendar would be scattered throughout multiple venue websites.
 - On the other hand, such venues tend to host events regularly (daily, weekly, etc.). Therefore, the influx of people demanding taxis due to these events is indirectly catched in the ``2019_Yellow_Taxi_Trip_Data.csv`` dataset.

@@ -54,9 +54,8 @@ Creates a DataFrame with the LocationID of Manhattan zones
 
 
 #### ``datetimeInfo_and_LocID(df_LocIds, start_date, NoOfDays)``:  
-Creates a DataFrame with the Datetime info and LocationID and make the appropriate transforms to pass it on to the predictive model.
-It uses tomorrows day, up to 3 more days.
-
+Creates a DataFrame with the Datetime info and LocationID and make the appropriate transformations to pass it on to the predictive model.  
+It uses the next day up to three more days from the current date.
 
 #### ``scrape_data(today, days_in)``:  
 Scrape Precipitation forecast from *wunderground.com*.  

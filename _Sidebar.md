@@ -11,5 +11,4 @@
 * [4_Summary of main results](4_Summary-of-main-results)
 * [5_Conclusions](5_Conclusions)
 * [6_How to run the app](6_How-to-run-the-app)
-    * [6_1_User manual for front end](6_1_User-manual-for-front-end)
 * [7_Lessons learned](7_Lessons-learned)

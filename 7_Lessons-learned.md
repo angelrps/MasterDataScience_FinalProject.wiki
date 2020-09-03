@@ -2,6 +2,6 @@
 
 - Study, clean and transform the data takes most of your time and efforts. And when you think you are done with it, some strange results in the analysis or model predictions warn you that something is wrong with the data, and you have to step back to find out.
 
-- BUT: study, clean and transform the data is indeed one of the pilars of a machine learning project. If your data is of a good quality, cleaned and shaped correctly, the models will return good predictions.
+- Study, clean and transform the data is indeed one of the pilars of a machine learning project. If your data is of a good quality, cleaned and shaped correctly, the models will return good predictions.
 
 - It seems like there is a big gap between the product creation and the product use. There are lots of tools for data scientist to analyse data, clean, transform, train models, visualize data, etc. But once all that work is done, we need to put into production, create a product that someone unskilled in the field can use, for example, a web aplication. Streamlit is a great tool for this but it is still in early stages. And other options such as flask are far away from streamlit in terms of simplicity and usability.

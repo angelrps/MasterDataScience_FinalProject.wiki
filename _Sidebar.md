@@ -10,5 +10,5 @@
         * [Streamlit app](Streamlit-app)
 * [4_Summary of main results](4_Summary-of-main-results)
 * [5_Conclusions](5_Conclusions)
-* [6_How to run the app](6_How-to-run-the-app)
+* [6_How to Run and Use the app](6_How-to-Run-and-Use-the-app)
 * [7_Lessons learned](7_Lessons-learned)

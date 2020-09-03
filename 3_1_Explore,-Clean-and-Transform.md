@@ -23,7 +23,7 @@ In this notebook I study, clean and transform the weather dataset ``./data/NOAA_
 It contains 124 fields, including hourly precipitation values from 2017, 2018 and 2019, which is what I am interested in.
 
 ### Main actions and insights:
-**1.** The dataset was generally quite clean and had **36035 records**.
+**1.** The dataset was generally quite clean and had **36035 records**.<br>
 **2.** I only explored these two columns: ``DATE`` and ``HourlyPrecipitation``.
 ```python
 dfw = pd.read_csv('../data/NOAA_CentralPark_Weather.csv',
@@ -31,11 +31,11 @@ dfw = pd.read_csv('../data/NOAA_CentralPark_Weather.csv',
                   sep=',')
 dfw = dfw[['DATE','HourlyPrecipitation']]
 ```
-**3.** The field of interest (``HourlyPrecipiation``) had **5936 NaNs** (16% of total rows). I **replaced this NaNs with ``0``**.
+**3.** The field of interest (``HourlyPrecipiation``) had **5936 NaNs** (16% of total rows). I **replaced these NaNs with ``0``**.
 ```python
 dfw['HourlyPrecipitation'].fillna('0.00', inplace=True)
 ```
-**4.** 2103 rows (6%) of ``HourlyPrecipiation`` were marked as ``T``, which stands for "*trace* amounts of precipitation". A *trace* is such a tiny precipitation that I also **replaced this values with ``0``**.
+**4.** 2103 rows (6%) of ``HourlyPrecipiation`` were marked as ``T``, which stands for "*trace* amounts of precipitation". A *trace* is such a tiny precipitation that I also **replaced these values with ``0``**.
 ```python
 dfw.loc[(dfw.HourlyPrecipitation == 'T'), 'HourlyPrecipitation'] = '0.00'
 ```

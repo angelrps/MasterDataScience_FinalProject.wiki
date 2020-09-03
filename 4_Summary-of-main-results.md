@@ -33,6 +33,15 @@ Below are the graphs for all 10 models.
 # Curious findings
 The data analysis revealed these curious findings:
 - **Precipitation does not affect taxi demand**. It does not matter if it is raining or not, people take the same taxis. This could mean that people in New York don´t walk long distances, they all use either public transport or taxi, so the rain does not affect to them.
-- **Taxi demand decreases in Summer months**. This means that New Yorkers (leaving the city in Summer) are the main taxi clients. I would have thought that tourist (mainly arriving in Summer) were more inclined to take taxis while new yorkers public transport, but I was wrong.
+
+is it raining?|pickups average
+-|-
+no|127
+yes|131
+
+- **Taxi demand decreases in Summer months**. This means that New Yorkers (leaving the city in Summer) are the main taxi clients. I would have thought that tourist (mainly arriving in Summer) were more inclined to take taxis while new yorkers public transport, but I was wrong.<br>
+Note: This is my assumption. To confirm the point I would need to search when is turism peak season.
+
+![pickups evolution over months](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_Evolution_Months.PNG)
 
 

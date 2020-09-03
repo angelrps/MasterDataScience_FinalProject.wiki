@@ -414,7 +414,7 @@ st.bokeh_chart(p)
 ```
 
 # Streamlit_JustRun.ipynb
-This notebook has just one cell.
+This notebook has one cell only.
 ```python
 !streamlit run streamlit_app.py
 ```

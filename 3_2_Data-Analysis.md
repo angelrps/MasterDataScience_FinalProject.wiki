@@ -204,7 +204,7 @@ plt.show()
 ## 4_2_Pickups evolution over Weeks
 This graph shows better how the taxi demand drops drastically on the USA Federal holidays:
 - New Year's Day: 1st of January.
-- Independance Day: 4th July.
+- Independence Day: 4th July.
 - Labor Day: first Monday of September.
 - Thanksgiving: 4th Thursday of November.
 

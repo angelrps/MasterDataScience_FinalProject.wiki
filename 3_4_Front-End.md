@@ -1,8 +1,5 @@
+For the front end I have created a web application using the **Streamlit** library.
 
-- Weather (precipitation forecast): scraped from [www.wunderground.com](https://www.wunderground.com/hourly/us/ny/new-york-city)
+A taxi driver could potentially run the app every three days to plan his journey.
 
-
-* Python for data cleaning, engineering and modelling.
-* Matplotlib, Seaborn, Bokeh and Altair for data analysis and graphic representation.
-* Selenium Webdriver for web scraping.
-* Streamlit for webapp front-end.
+Read the following section to know how this app was created.

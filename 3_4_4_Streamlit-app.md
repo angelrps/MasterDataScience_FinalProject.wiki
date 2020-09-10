@@ -87,7 +87,7 @@ It creates a choropleth map showing Manhattan pickups in a specific time frame. 
 It creates a line chart of Manhattan pickups evolution over a day. It updates when a different day is selected.
 
 ## 3_Final script
-The final script has about 400 lines. I would be boring for you and tedious for me to paste de code here and trying to explain it. You can look at the script here: [streamlit_app.py](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/streamlit_app.py). It is
+The final script has about 400 lines. It would be boring for you and tedious for me to paste de code here and trying to explain it line by line. Go ahead and look at the fully commented script here: [streamlit_app.py](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/notebooks/streamlit_app.py).
 
 # Streamlit_JustRun.ipynb
 This notebook has one cell only.

@@ -8,3 +8,7 @@ I have used this code as a base to create the [Streamlit.ipynb](https://github.c
 The **final result of this exploration was that I am not able to get such connection between both graphs**. I made a lot of research and there is not documentation or a similar use case that I can learn from.
 
 What I finally did was to incorporate only the ``altair`` line chart to the streamlit app and leave the choropleth map as it was (with ``bokeh``)
+
+* [Data preparation](#Data-preparation)
+* [Plot charts](#Plot charts)
+

@@ -54,3 +54,11 @@ dict_json = json.loads(long_df[long_df['hour']==0].to_json())
 I create both the Map and the Line Chart and with a selection object to get some interactions. Although is not the desire interaction, it seems that it is possible to achive.
 
 ![altair map and linechart](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/altair_map_and_linechart.gif)
+
+I realised that there were some negative predictions. Negative pickups are not possible so I convert these values in zeros.
+```python
+long_df2 = long_df.copy()
+long_df2.loc[(long_df2.iloc[:,5]<0), passenger_field] = 0
+```
+
+As I mentioned at the beggining of this section, I couldn´t get both charts to interact as expected. The .gif above shows where I got so far. Therefore I didn´t use the code related to the Altair choropleth map, but I could make use of everything else related to the line chart to include in the Streamlit app.

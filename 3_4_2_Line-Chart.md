@@ -9,10 +9,6 @@ The **final result of this exploration was that I am not able to get such connec
 
 What I finally did was to incorporate only the ``altair`` line chart to the streamlit app and leave the choropleth map as it was (with ``bokeh``)
 
-* [1_Data preparation](#1_Data-preparation)
-* [2_Plot charts](#2_Plot-charts)
-
-
 # 1_Data preparation
 In order to feed the charts with the right data source I did the following steps:
 ### Create a GeoDataFrame from a ``.geojson`` file.
@@ -29,12 +25,11 @@ gdf = gdf.rename(columns={'location_id':'LocationID'})
 gdf['LocationID'] = pd.to_numeric(gdf['LocationID'])
 ```
 
-AQUI VA UNA IMAGEN DE LA TABLA
+![tabla 1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Front_End_02_1.PNG)
 
 ### Merge output data with geometry data
 
-
-AQUI VA UNA IMAGEN DE LA TABLA
+![tabla 2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Front_End_02_2.PNG)
 
 ### Change format wide to long
 The map could use the 'wide' or 'long' format but the line chart needs a 'long' format. I convert it so I can use the same data source in both.
@@ -50,8 +45,8 @@ Altair ``.mark_geoshape`` needs this format to work.
 dict_json = json.loads(long_df[long_df['hour']==0].to_json())
 ```
 
-## Create Altair charts
-I create both the Map and the Line Chart and with a selection object to get some interactions. Although is not the desire interaction, it seems that it is possible to achive.
+# 2_Create Altair charts
+I created both the Map and the Line Chart with a selection object to get some interactions. Although it was not the desire interaction, it seemed to me that it was possible to achive.
 
 ![altair map and linechart](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/altair_map_and_linechart.gif)
 
@@ -61,4 +56,4 @@ long_df2 = long_df.copy()
 long_df2.loc[(long_df2.iloc[:,5]<0), passenger_field] = 0
 ```
 
-As I mentioned at the beggining of this section, I couldn´t get both charts to interact as expected. The .gif above shows where I got so far. Therefore I didn´t use the code related to the Altair choropleth map, but I could make use of everything else related to the line chart to include in the Streamlit app.
+After a lot of research and effort, as I mentioned at the beggining of this section, I couldn´t get both charts to interact as expected. The .gif above shows where I got so far. Therefore **I didn´t use the code related to the Altair choropleth map, but I could make use of everything else related to the line chart to include in the Streamlit app**.

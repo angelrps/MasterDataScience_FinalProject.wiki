@@ -6,8 +6,8 @@
     * [3_3_Modelling](3_3_Modelling)
     * 3_4_Front End
         * [3_4_1_Choropleth Map](3_4_1_Choropleth-Map)
-        * [3_4_2_Line Chart](3_4_3_Line-Chart)
-        * [3_4_3_Web Scrapping](3_4_2_Web-Scrapping)
+        * [3_4_2_Line Chart](3_4_2_Line-Chart)
+        * [3_4_3_Web Scrapping](3_4_3_Web-Scrapping)
         * [Streamlit app](Streamlit-app)
 * [4_Summary of main results](4_Summary-of-main-results)
 * [5_Conclusions](5_Conclusions)

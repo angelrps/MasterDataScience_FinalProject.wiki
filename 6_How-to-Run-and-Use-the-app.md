@@ -36,4 +36,4 @@ There are multiple environments on which you can execute the app and I am not ca
 * The line chart will show pickups evolution over a whole day for each zone. Highlight a zone by selecting in the chart or in the legend.
 
 #### Click in the image to see it in action!
-[![see it in action](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Miniatura.PNG)](https://youtu.be/xO07tr9dJ5o)
+[![see it in action](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Miniatura2.PNG)](https://youtu.be/xO07tr9dJ5o)

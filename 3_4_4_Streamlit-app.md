@@ -77,6 +77,15 @@ Creates a DataFrame with LocationIDs and their associated (X,Y) coordinates so t
 #### ``load_taxis_data(output_data, shape_data)``:  
 It takes outputs from ``get_output_data`` and ``load_shape_data`` and transforms the tables so that it can be plotted. It associates slider values to different columns.
 
+#### ``select_day(gdf_merged, weekday1, weekday2, weekday3, selected_weekday)``:
+It takes the data returned from ``load_taxis_data()``, filters by selected day and transforms it to wide format so that is can be plot in the line chart.
+
+#### ``create_map_plot(df_to_visualize, _weekday , _hour)``:
+It creates a choropleth map showing Manhattan pickups in a specific time frame. It updates when different times and dates are selected.
+
+#### ``create_altair_plots(long_df)``:
+It creates a line chart of Manhattan pickups evolution over a day. It updates when a different day is selected.
+
 ## 3_Final script
 The final script has about 300 lines. Instead of explaining the code in parts I think that it is neater to paste the whole script and comment the code inside. So here it is:
 ```python

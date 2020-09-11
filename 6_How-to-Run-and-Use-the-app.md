@@ -32,8 +32,8 @@ Follow these steps to run the app:
 # User manual
 * Use the controls on the side bar to select:
    * Graph type: map or line chart.
-   * Time frame.
    * Day.
+   * Time frame.
 * The map will colour up according to the number of pickups (hover over the mouse to look at the exact numbers).
 * The line chart will show pickups evolution over a whole day for each zone. Highlight a zone by selecting in the chart or in the legend.
 

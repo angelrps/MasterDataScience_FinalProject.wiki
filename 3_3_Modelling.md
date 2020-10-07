@@ -4,7 +4,7 @@ In this notebook I study different predictive models. As the target variable is 
 
 First, I will create a baseline model by calculating the average of pickups per zone and per hour.
 After that, I will use some regression models to compare with the baseline model and select the best one.
-Finally I will pack de model using ``pickle`` so I can use it in the front end.
+Finally I will pack the model using ``pickle`` so I can use it in the front end.
 
 * [0_Create helper functions](#0_Create-helper-functions): this helper functions will help me explore metrics and run the whole code quickly if I need to do several iterations.
     * [``split_data()``](#split_data)

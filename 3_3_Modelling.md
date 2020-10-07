@@ -448,11 +448,11 @@ regd_grid.fit(X_train,y_train)
 # Do predictions
 regd_grid_y_pred = regd_grid.predict(X_val)
 ```
-#### Plot Actual vs Predicted values
+#### Plot Actual vs Predicted values  
 ![DT Grid1](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_DT_Grid1.PNG)
 
 #### Get metrics and Compare with previous models
-``GridSearchCV`` has slightly improved the previous Decision Tree model.
+``GridSearchCV`` has slightly improved the previous Decision Tree model.  
 ![DT Grid2](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Modelling_DT_Grid2.PNG)
 
 

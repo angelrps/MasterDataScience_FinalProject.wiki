@@ -202,7 +202,7 @@ plt.show()
 ![evolution months](https://github.com/angelrps/MasterDataScience_FinalProject/blob/master/img/Analysis_Evolution_Months.PNG)
 
 ## 4_2_Pickups evolution over Weeks
-This graph shows better how the taxi demand drops drastically on the USA Federal holidays:
+This graph shows better how the taxi demand drops drastically on the USA Federal holidays (2019):
 - New Year's Day: 1st of January.
 - Independence Day: 4th July.
 - Labor Day: first Monday of September.

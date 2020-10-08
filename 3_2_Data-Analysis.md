@@ -324,9 +324,9 @@ As the number of pickups is very stable over time, I will analyse only one month
 Relations found:
 
 - **Pickups - iswweekend**. There are more pickups during the weekend.
-- **Pickups - dayofweek**. There are more pickups on Saturday, Friday, Thursday, in this order. This variable is related to ``isweekend`` but it contains more granularity about pickups distribution so I will keep this variable and remove ``is weekend``.
+- **Pickups - dayofweek**. There are more pickups on Saturday, Friday, Thursday, in this order. This variable is related to ``isweekend`` but it contains more granularity about pickups distribution so I will keep this variable and remove ``is weekend`` when training the models.
 - **Pickups - hour**. There are more pickups between 23:00 and 3:00. This could be because there is not public transport.
-- **Pickups - day**. There is a clear weekly pattern so this information is already given by ``dayofweek``. So I will remove ``day``.
+- **Pickups - day**. There is a clear weekly pattern so this information is already given by ``dayofweek``. So I will not use ``day``.
 
 ```python
 df2 = df[df['month'] == 2]

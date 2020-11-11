@@ -44,13 +44,12 @@ def scrape_data(today, days_in):
 
     driver = webdriver.Chrome(executable_path='./chromedriver.exe', options=options)
 
-    start_date = today + pd.Timedelta(days=1)
-    end_date = today + pd.Timedelta(days=days_in + 1)
+    start_date = date.today() + pd.Timedelta(days=1)
+    end_date = date.today() + pd.Timedelta(days=4)
 
     df_prep = pd.DataFrame()
 
     while start_date != end_date:
-        timestamp = pd.Timestamp(str(date.today())+' 00:00:00')
         
         print('gathering data from: ', start_date)
         
@@ -66,8 +65,6 @@ def scrape_data(today, days_in):
             # append new row to table
             df_prep = df_prep.append(pd.DataFrame({"dayhour":[str(start_date.day)+hour], 'Precipitation':[prep]}),
                                      ignore_index = True)
-            
-            timestamp += pd.Timedelta('1 hour')
 
         start_date += timedelta(days=1)
     return df_prep
